@@ -351,10 +351,36 @@ body{background-color:#f8f2e4!important;background-image:radial-gradient(circle 
 img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px!important;object-fit:contain!important}
 @media(max-width:575.98px){.hero{padding-right:124px!important}img[class*="-hero-logo"]{width:104px!important;height:104px!important;right:8px!important}}
 </style>
+<style>
+#grid .cell:not(.block),#grid .cell:not(.block) input{border-radius:0!important}
+#grid .cell.selected:not(.block){background:#2d8784!important}
+#grid .cell.complete:not(.block){background:#e6a825!important}
+#grid .cell.wrong:not(.block){background:#df5427!important}
+#grid .cell:not(.block) input{background:transparent!important}
+</style>
+<style>
+/* Homepage styling for the clue and playlist popups. */
+#cluePopup strong{display:block;margin-bottom:12px}
+#cluePopup a{margin-top:0!important}
+#completionPopup{background:rgba(28,40,56,.72);backdrop-filter:blur(4px)}
+.completion-card{width:min(100%,680px)!important;max-width:680px!important;max-height:88vh;overflow-y:auto;background:radial-gradient(circle at 25% 30%,#fcf8ef 0%,#f5eddc 100%)!important;border:1px solid #dfd5c0;border-radius:22px!important;padding:32px 28px!important;text-align:center}
+.completion-logo{display:block;width:92px;height:92px;object-fit:contain;margin:0 auto 12px}
+.completion-card h2{margin:0 0 8px!important;font-family:"Rockwell","Courier Bold",Georgia,serif!important;font-weight:900;color:#1c2838!important}
+.completion-card>p{margin:0 0 14px!important;color:#5a5346;font:1rem/1.45 Georgia,"Times New Roman",serif}
+.completion-songs{margin-top:22px!important;text-align:left}
+.completion-songs h3{margin:0 0 10px!important;color:#b4532a!important;font:700 1rem/1.3 "Rockwell","Courier Bold",Georgia,serif}
+.completion-songs iframe{display:block;width:100%;height:300px;max-width:100%;border:1px solid #dfd5c0!important;border-radius:14px!important;background:#efe6d2}
+.completion-card .how-to-close{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#efe6d2;color:#1c2838}
+@media(max-width:575.98px){.completion-card{padding:26px 16px!important}.completion-logo{width:76px;height:76px}.completion-songs iframe{height:280px}}
+</style>
+<style>
+.mobile-title-break{display:none}
+@media(max-width:575.98px){.mobile-title-break{display:inline}.hero h1{font-size:clamp(22px,7.5vw,34px)!important;line-height:1.05!important}}
+</style>
 </head>
 <body>
     <main class="app-shell container-fluid">
-        <section class="hero"><div><p class="eyebrow">Christmas Edition</p><h1>Think You Know Music?</h1></div><img class="spotify-hero-logo" src="../assets/waxfax-logo.png" alt="WaxFax Music Puzzles"></section>
+        <section class="hero"><div><p class="eyebrow">Christmas Edition</p><h1>Think You<span class="mobile-title-break"><br></span> Know Music?</h1></div><img class="spotify-hero-logo" src="../assets/waxfax-logo.png" alt="WaxFax Music Puzzles"></section>
         <section class="game-layout row g-3 g-lg-4">
             <div class="puzzle-card col-12 col-lg-7">
                 <div class="puzzle-meta"><span id="progressText">0 / 31 filled</span></div>
@@ -369,7 +395,7 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
     </main>
     <div id="toast" class="toast" role="status"></div>
     <div id="howToPlayPopup" class="how-to-play-popup" role="dialog" aria-modal="true" aria-labelledby="howToPlayTitle"><div class="how-to-play-card"><button id="closeHowToPlay" class="how-to-close" aria-label="Close">×</button><h2 id="howToPlayTitle">How to play</h2><p><b>1.</b> One click in any square will pop up the associated clue.</p><p><b>2.</b> An option to choose Across or Down will appear when both options are available.</p><p><b>3.</b> When a word is complete and correct it will turn yellow.</p><p><b>4.</b> There are some clues that contain links to the respective song on Spotify.</p><p><b>5.</b> You can check your progress at any time by clicking the Check button.</p><p><b>6.</b> You can reveal a single letter by clicking the Reveal button.</p><p><b>7.</b> You can clear the whole puzzle with the Clear All button.</p><p><b>8.</b> Pinch the screen on a mobile device to zoom in.</p></div></div>
-    <div id="completionPopup" class="how-to-play-popup" role="dialog" aria-modal="true" aria-labelledby="completionTitle"><div class="how-to-play-card completion-card"><button id="closeCompletion" class="how-to-close" aria-label="Close">×</button><h2 id="completionTitle">Congratulations.</h2><p>You do know your music!</p><div id="completionSongs" class="completion-songs" aria-label="Spotify songs"></div></div></div>
+    <div id="completionPopup" class="how-to-play-popup" role="dialog" aria-modal="true" aria-labelledby="completionTitle"><div class="how-to-play-card completion-card"><button id="closeCompletion" class="how-to-close" aria-label="Close">×</button><img class="completion-logo" src="../assets/waxfax-logo.png" alt="WaxFax Music Puzzles"><h2 id="completionTitle">Congratulations.</h2><p>You do know your music!</p><div id="completionSongs" class="completion-songs" aria-label="Spotify songs"></div></div></div>
     <style>
         .direction-chooser {
             display: none;
@@ -534,7 +560,7 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
             completionPopup.onclick = event => { if (event.target === completionPopup) completionPopup.classList.remove('show'); };
         })();</script>
     <script>(function () {
-            const storageKey = 'music-crossword-042-progress';
+            const storageKey = 'music-crossword-042-spotify-progress';
             const saveProgress = () => {
                 try { localStorage.setItem(storageKey, JSON.stringify([...document.querySelectorAll('#grid input')].map(input => input.disabled ? null : input.value || ''))); } catch (error) { }
             };

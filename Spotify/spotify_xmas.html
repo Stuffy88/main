@@ -326,16 +326,41 @@
                 transform: translate(-50%, 0) !important;
             }
     </style>
+<style>
+/* WaxFax homepage palette and branding */
+.cell.selected:not(.block),.clue.selected{background:#2d8784!important;color:#fff!important;border-radius:8px}
+.cell.complete:not(.block),.clue.complete,.clue.selected.complete{background:#e6a825!important;color:#182a36!important;border-radius:8px}
+.cell.wrong:not(.block),.cell.wrong input,#grid .cell.wrong input,.clue.wrong{background:#df5427!important;color:#fff!important;border-radius:8px}
+.hero h1,.hero h1 span{font-family:"Rockwell","Courier Bold",Georgia,serif!important;font-weight:900!important;letter-spacing:.02em}
+</style>
+<style>
+/* Homepage theme */
+:root{--ink:#1c2838;--muted:#5a5346;--cream:#f8f2e4;--paper:#fcf8ef;--green:#2d8784;--dark:#2d8784;--yellow:#e6a825;--line:#dfd5c0;--red:#df5427}
+body{background-color:#f8f2e4!important;background-image:radial-gradient(circle at 25% 30%,#fcf8ef 0%,#f5eddc 100%)!important;color:#1c2838!important}
+.topbar{background:#efe6d2!important;color:#1c2838!important;padding:12px 18px;border-radius:12px}
+.topbar .brand,.topbar .brand em,.topbar .brand-mark,.topbar .top-actions{color:#1c2838!important}
+.puzzle-card,.clues-card{background:#fcf8ef!important;border-color:#dfd5c0!important}
+.hero{background:#efe6d2!important;border-radius:16px;color:#1c2838!important}
+.hero h1,.hero h1 span{font-family:"Rockwell","Courier Bold",Georgia,serif!important;font-weight:900!important;letter-spacing:.02em;color:#1c2838!important}
+.hero .eyebrow,.hero .subhead,.tiny-note{color:#5a5346!important}
+.controls-top button,.secondary-btn,.direction-chooser button,.hint-box button{background:#1c2838!important;color:#fff!important;border:0!important;border-radius:999px!important}
+.controls-top .hint-top-btn{background:#e6a825!important;color:#1c2838!important}
+.tabs .tab{color:#5a5346!important}.tabs .tab.active{color:#2d8784!important;border-bottom:3px solid #2d8784}
+.clue-popup{background:#1c2838!important;color:#fff!important}.clue-popup small{color:#e6a825!important}
+.clue-popup a,.appleMusic-link,.spotify-link,.amazonMusic-link,.YouTubeMusic-link{background:#2d8784!important;color:#fff!important;border-radius:999px!important}
+img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px!important;object-fit:contain!important}
+@media(max-width:575.98px){.hero{padding-right:124px!important}img[class*="-hero-logo"]{width:104px!important;height:104px!important;right:8px!important}}
+</style>
 </head>
 <body>
     <main class="app-shell container-fluid">
-        <section class="hero"><div><p class="eyebrow">Christmas Edition</p><h1>Think You Know Music?</h1></div><img class="spotify-hero-logo" src="../Assets/Spotify_logo_without_text.png" alt="Spotify"></section>
+        <section class="hero"><div><p class="eyebrow">Christmas Edition</p><h1>Think You Know Music?</h1></div><img class="spotify-hero-logo" src="../assets/waxfax-logo.png" alt="WaxFax Music Puzzles"></section>
         <section class="game-layout row g-3 g-lg-4">
             <div class="puzzle-card col-12 col-lg-7">
                 <div class="puzzle-meta"><span id="progressText">0 / 31 filled</span></div>
                 <div class="game-footer controls-top"><button class="secondary-btn" id="checkBtn">✓ Check</button><button class="hint-top-btn" id="hintBtn">💡 Reveal</button><button class="text-btn" id="clearBtn">Clear all</button><button class="text-btn" id="howToPlayBtn">How to play</button></div>
                 <div id="directionChooser" class="direction-chooser" role="dialog" aria-label="Choose clue direction"><span>Choose direction</span><button data-direction="across">Across</button><button data-direction="down">Down</button></div>
-                <div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="spotifyLink" class="spotify-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://open.spotify.com/track/6lFZbCc7pn6Lme1NP7qQqQ" target="_blank" rel="noopener">♫ Listen on Spotify</a></div>
+                <div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="spotifyLink" class="spotify-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://open.spotify.com/track/6lFZbCc7pn6Lme1NP7qQqQ" target="_blank" rel="noopener">♫ Listen</a></div>
                 <div class="grid-wrap"><div></div><div id="colLabels" class="col-labels"></div><div id="rowLabels" class="row-labels"></div><div id="grid" class="grid" role="grid" aria-label="18 by 18 crossword grid"></div></div>
             </div>
             <aside class="clues-card col-12 col-lg-5"><div class="tabs"><button class="tab active" data-direction="across">Across</button><button class="tab" data-direction="down">Down</button></div><div id="clues" class="clues"></div></aside>

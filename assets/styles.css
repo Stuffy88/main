@@ -1,0 +1,582 @@
+/* WaxFax 60s Retro Homepage Styles */
+:root {
+  --bg-cream: #f8f2e4;
+  --bg-cream-dark: #efe6d2;
+  --ink-navy: #1c2838;
+  --ink-muted: #5a5346;
+  --accent-orange: #d95224;
+  --card-teal: #2d8784;
+  --card-gold: #e6a825;
+  --card-orange: #df5427;
+  --divider-color: #dfd5c0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(circle at 25% 30%, #fcf8ef 0%, #f5eddc 100%);
+  color: var(--ink-navy);
+  font-family: Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Desktop Split Layout */
+.split-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1px 1.15fr;
+  align-items: center;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 3rem;
+  gap: 2.5rem;
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 78%;
+  background-color: var(--divider-color);
+}
+
+/* Left Brand Panel */
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+.last-update {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b4532a;
+  margin-bottom: 1.25rem;
+}
+
+.logo-wrapper {
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 1.25rem;
+}
+
+.waxfax-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-headline {
+  font-family: "Rockwell", "Courier Bold", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: var(--ink-navy);
+  margin-bottom: 0.65rem;
+}
+
+.hero-subtext {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  color: #2d343e;
+  margin-bottom: 0.95rem;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.stars {
+  color: #e39d25;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+
+/* Right Games Panel (Scrollable) */
+.games-panel {
+  height: 100%;
+  max-height: 78vh;
+  display: flex;
+  align-items: center;
+}
+
+.games-scroll-container {
+  width: 100%;
+  max-height: 76vh;
+  overflow-y: auto;
+  padding-right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+/* Custom subtle retro scrollbar */
+.games-scroll-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.games-scroll-container::-webkit-scrollbar-track {
+  background: var(--bg-cream-dark);
+  border-radius: 999px;
+}
+
+.games-scroll-container::-webkit-scrollbar-thumb {
+  background: #b8ae99;
+  border-radius: 999px;
+}
+
+/* Game Cards */
+.game-card {
+  display: grid;
+  grid-template-columns: 104px 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(28, 40, 56, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(28, 40, 56, 0.16);
+}
+
+.card-teal {
+  background-color: var(--card-teal);
+  color: #ffffff;
+}
+
+.card-gold {
+  background-color: var(--card-gold);
+  color: var(--ink-navy);
+}
+
+.card-orange {
+  background-color: var(--card-orange);
+  color: #ffffff;
+}
+
+.card-icon img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+.card-content h2 {
+  font-family: "Rockwell", "Courier Bold", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.45rem;
+}
+
+.card-content p {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  opacity: 0.95;
+}
+
+/* Action Column */
+.card-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 96px;
+}
+
+.btn-play {
+  width: 92px;
+  padding: 0.65rem 1.1rem;
+  border: none;
+  border-radius: 999px;
+  background-color: #161b22;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-play:hover:not(:disabled) {
+  background-color: #000000;
+  transform: scale(1.03);
+}
+
+.btn-play.btn-disabled {
+  background-color: rgba(36, 41, 47, 0.42);
+  color: rgba(255, 255, 255, 0.72);
+  cursor: not-allowed;
+}
+
+.badge-coming-soon {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #161b22;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--divider-color);
+  padding: 0.9rem 1.5rem;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.site-footer a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Stacked Responsive Layout */
+@media (max-width: 920px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+    padding: 1.75rem 1.25rem 2.25rem;
+    gap: 1.75rem;
+  }
+
+  .vertical-divider {
+    display: none;
+  }
+
+  .logo-wrapper {
+    max-width: 260px;
+  }
+
+  .games-panel {
+    max-height: none;
+  }
+
+  .games-scroll-container {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .game-card {
+    grid-template-columns: 76px 1fr auto;
+    gap: 0.95rem;
+    padding: 1.1rem 1.1rem;
+  }
+
+  .card-icon img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .card-action {
+    min-width: 82px;
+  }
+
+  .btn-play {
+    width: 80px;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Small-screen layout keeps each game card readable in portrait. */
+@media (max-width: 560px) {
+  .split-layout {
+    padding: 1.35rem 0.9rem 1.8rem;
+    gap: 1.35rem;
+  }
+
+  .brand-panel {
+    padding: 0.25rem 0.1rem;
+  }
+
+  .last-update {
+    margin-bottom: 0.8rem;
+  }
+
+  .logo-wrapper {
+    max-width: 230px;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.9rem, 8.8vw, 2.4rem);
+    margin-bottom: 0.45rem;
+  }
+
+  .hero-subtext {
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .rating-row {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+    font-size: 0.78rem;
+  }
+
+  .game-card {
+    grid-template-columns: 62px minmax(0, 1fr) 70px;
+    gap: 0.7rem;
+    padding: 0.9rem 0.8rem;
+    border-radius: 14px;
+  }
+
+  .card-icon img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .card-content h2 {
+    font-size: clamp(0.95rem, 4.5vw, 1.22rem);
+    line-height: 1.05;
+  }
+
+  .card-content p {
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+
+  .card-action {
+    min-width: 68px;
+  }
+
+  .btn-play {
+    width: 66px;
+    padding: 0.5rem 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .badge-coming-soon {
+    font-size: 0.49rem;
+    padding: 0.2rem 0.35rem;
+  }
+
+  .site-footer {
+    padding-inline: 0.75rem;
+    font-size: 0.7rem;
+    line-height: 1.7;
+  }
+}
+
+/* Streaming-platform picker */
+.platform-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(10, 17, 24, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.platform-overlay.is-open {
+  display: flex;
+}
+
+.platform-dialog {
+  position: relative;
+  width: min(100%, 480px);
+  padding: 30px 22px 22px;
+  border: 1px solid #ffffff80;
+  border-radius: 20px;
+  background: var(--bg-cream);
+  box-shadow: 0 20px 70px #0005;
+  text-align: center;
+}
+
+.platform-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-cream-dark);
+  color: var(--ink-navy);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.platform-kicker {
+  color: #8e4c2c;
+  font: 700 0.7rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.platform-dialog h2 {
+  margin: 7px 0 5px;
+  font: 800 clamp(1.35rem, 5vw, 1.8rem)/1.1 Georgia, serif;
+}
+
+.platform-dialog > p:not(.platform-kicker) {
+  margin-bottom: 16px;
+  font: 0.9rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.platform-record {
+  position: relative;
+  width: min(68vw, 300px);
+  aspect-ratio: 1;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #101419 0 10px, #1b1e21 11px 12px, #080a0c 13px 15px);
+  box-shadow: 0 12px 28px #0004, inset 0 0 0 1px #ffffff26;
+}
+
+.platform-record-label {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 35%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid #dfa83e;
+  border-radius: 50%;
+  background: var(--bg-cream);
+  transform: translate(-50%, -50%);
+}
+
+.platform-record-label img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.record-choice {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 23%;
+  aspect-ratio: 1;
+  border: 2px solid #ffffffd9;
+  border-radius: 50%;
+  background: #fffefa;
+  box-shadow: 0 3px 9px #0005;
+}
+
+.record-choice img {
+  width: 73%;
+  height: 73%;
+  object-fit: contain;
+}
+
+.choice-apple { top: 4%; left: 50%; transform: translateX(-50%); }
+.choice-spotify { top: 50%; right: 4%; transform: translateY(-50%); }
+.choice-amazon { bottom: 4%; left: 50%; transform: translateX(-50%); }
+.choice-youtube { top: 50%; left: 4%; transform: translateY(-50%); }
+
+.platform-link-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.platform-link-list a {
+  color: var(--ink-navy);
+  font: 700 0.68rem/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-decoration: none;
+}
+
+.platform-link-list a:hover { color: var(--accent-orange); }
+
+@media (max-width: 360px) {
+  .game-card { grid-template-columns: 52px minmax(0, 1fr) 62px; gap: 0.55rem; padding-inline: 0.65rem; }
+  .card-icon img { width: 50px; height: 50px; }
+  .card-content p { font-size: 0.75rem; }
+  .card-action { min-width: 60px; }
+  .btn-play { width: 60px; }
+  .platform-link-list a { font-size: 0.6rem; }
+}
+
+/* Platform chooser: homepage palette, large WaxFax center label, logos outside the record. */
+.platform-dialog {
+  background: #f8f2e4;
+  color: #1c2838;
+  border: 1px solid #dfd5c0;
+  box-shadow: 0 20px 70px #1c283844;
+}
+.platform-dialog h2 { color: #1c2838; font-family: "Rockwell", "Courier Bold", Georgia, serif; }
+.platform-dialog > p:not(.platform-kicker) { color: #5a5346; }
+.platform-record {
+  width: min(74vw, 360px);
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+}
+.platform-record::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 18%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #101419 0 10px, #1b1e21 11px 12px, #080a0c 13px 15px);
+  box-shadow: 0 12px 28px #0004, inset 0 0 0 1px #ffffff26;
+}
+.platform-record-label {
+  width: 44%;
+  border: 2px solid #dfa83e;
+  background: #f8f2e4;
+}
+.platform-record-label img { object-fit: contain; padding: 2%; }
+.record-choice {
+  width: 23%;
+  border-color: #dfd5c0;
+  background: #fcf8ef;
+}
+.choice-apple { top: 0; left: 50%; transform: translateX(-50%); }
+.choice-spotify { top: 50%; right: 0; transform: translateY(-50%); }
+.choice-amazon { bottom: 0; left: 50%; transform: translateX(-50%); }
+.choice-youtube { top: 50%; left: 0; transform: translateY(-50%); }
+.platform-close { background: #efe6d2; color: #1c2838; }
+.platform-kicker { color: #b4532a; }
+.platform-link-list a { color: #1c2838; }

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaxFax Music Puzzles</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../Assets/responsive.css">
+  <style>.brand,.brand em,.brand-mark{color:#000}.hero{background:#f2f2f2}.hero h1,.hero h1 span{color:#000}.cell.selected{background:#77bc1f}.cell.block.selected{background:var(--ink)}.cell{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cell-number{position:absolute;top:1px;left:2px;font-size:8px;line-height:1;color:var(--dark);z-index:2;pointer-events:none}.cell.block .cell-number{color:#fff}#grid .cell input,#grid .cell input:focus,#grid .cell.correct input{color:#21332f!important;background:transparent!important}.cell.wrong,.cell.wrong input{background:#146eb4!important;color:#21332f!important}.controls-top{margin:0 0 14px;justify-content:flex-start;gap:10px}.hint-top-btn{border:0;background:#f9e9b8;color:#7f6523;border-radius:8px;padding:10px 13px;min-height:44px;font-weight:600}.row-labels,.col-labels{display:none}.grid-wrap{display:block}</style>
+  <style>.clue-popup{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:#21332f;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px #21332f33;opacity:0;pointer-events:none;transition:.2s;z-index:20;min-width:220px;text-align:center}.clue-popup.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.clue-popup small{display:block;color:#ff9900;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.clue-popup strong{font-size:14px;font-weight:500}</style>
+<style>
+  .topbar{background:transparent}.topbar .brand,.topbar .brand em,.topbar .brand-mark{color:#000}.topbar .top-actions{color:var(--muted)}
+  .topbar .brand{margin-left:24px}
+  .topbar .top-actions{color:#000}.sun-icon{color:#f4c542}.top-actions .icon-btn{color:#000}
+  .puzzle-meta{color:#000}.clue-num,.clue small{color:#000}.tabs .tab{color:#000}.tabs .tab.active{color:#ff9900}
+  .hero{position:relative;background:#f2f2f2}
+  .hero>div{margin-left:24px}
+  .controls-top .secondary-btn,.controls-top .hint-top-btn,.controls-top .text-btn{background:#ff9900;color:#000;border:0;border-radius:10px;width:120px;height:44px;padding:8px 10px;font-size:13px;line-height:1;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+  .controls-top{justify-content:center}
+  .cell.complete,.cell.complete.selected{background:#ff9900!important}
+  .game-layout{display:flex;flex-direction:column}.puzzle-card,.clues-card{width:100%}.clues{max-height:34vh;overflow-y:auto}
+  @media(min-width:801px){.grid{width:min(100%,900px);margin-inline:auto}.puzzle-card{padding:32px 42px}}
+  .hero h1,.hero h1 span{color:#ff9900}
+  .clue.complete{background:#ff9900;color:#000;border-radius:8px}
+  #grid,#grid .cell,#grid .cell input{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+  .hero h1 span{font-style:normal}
+  .hero .eyebrow,.hero .subhead{color:#ff9900}
+  .amazonMusic-hero-logo{position:absolute;top:50%;right:28px;transform:translateY(-50%);width:96px;height:96px;object-fit:contain;background:transparent}
+  @media(max-width:575.98px){.amazonMusic-hero-logo{width:64px;height:64px;right:10px}.hero{padding-right:82px}.controls-top .secondary-btn,.controls-top .hint-top-btn,.controls-top .text-btn{width:calc((100vw - 48px)/2);font-size:12px}#grid .cell input{font-size:16px;transform:scale(.65);transform-origin:center;-webkit-text-size-adjust:100%}}
+</style>
+<style>.clue.selected{background:#1ed760;color:#000;border-radius:8px}</style>
+<style>#grid .cell input,#grid .cell input:focus,#grid .cell.correct input,#grid .cell.wrong input{color:#fff!important}</style>
+    <style>
+    /* Keep both interactive popups in the same header overlay position. */
+    #cluePopup,
+    #directionChooser {
+      position: fixed !important;
+      top: max(env(safe-area-inset-top), clamp(116px, 16vh, 176px)) !important;
+      bottom: auto !important;
+      left: 50% !important;
+      right: auto !important;
+      margin: 0 !important;
+      transform: translate(-50%, 14px) !important;
+      z-index: 100 !important;
+    }
+
+    #cluePopup.show,
+    #directionChooser.show {
+      transform: translate(-50%, 0) !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell container-fluid">
+
+    <section class="hero"><div><p class="eyebrow">Christmas Edition</p><h1>Think You Know Music</h1></div><img class="amazonMusic-hero-logo" src="../Assets/Amazon_icon.png" alt="Amazon Music"></section>
+    <section class="game-layout row g-3 g-lg-4">
+      <div class="puzzle-card col-12 col-lg-7">
+        <div class="puzzle-meta"><span id="progressText">0 / 31 filled</span></div>
+        <div class="game-footer controls-top"><button class="secondary-btn" id="checkBtn">✓ Check</button><button class="hint-top-btn" id="hintBtn">💡 Reveal</button><button class="text-btn" id="clearBtn">Clear all</button><button class="text-btn" id="howToPlayBtn">How to play</button></div>
+        <div class="grid-wrap"><div></div><div id="colLabels" class="col-labels"></div><div id="rowLabels" class="row-labels"></div><div id="grid" class="grid" role="grid" aria-label="18 by 18 crossword grid"></div></div>
+      </div>
+      <aside class="clues-card col-12 col-lg-5"><div class="tabs"><button class="tab active" data-direction="across">Across</button><button class="tab" data-direction="down">Down</button></div><div id="clues" class="clues"></div></aside>
+    </section>
+    <p class="tiny-note">Your progress is saved on this device · <button id="newPuzzleBtn">New puzzle</button></p>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="directionChooser" class="direction-chooser" role="dialog" aria-label="Choose clue direction"><span>Choose direction</span><button data-direction="across">Across</button><button data-direction="down">Down</button></div>
+  <div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="amazonMusicLink" class="amazonMusic-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://music.amazon.com.au/tracks/B01DPROY60?marketplaceId=A39IBJ37TRP1C6&musicTerritory=AU&ref=dm_sh_0ACi9HMgpWP2RjFJYUHQ74Kl1" target="_blank" rel="noopener">♫ Listen on Amazon Music</a></div>
+  <div id="howToPlayPopup" class="how-to-play-popup" role="dialog" aria-modal="true" aria-labelledby="howToPlayTitle"><div class="how-to-play-card"><button id="closeHowToPlay" class="how-to-close" aria-label="Close">×</button><h2 id="howToPlayTitle">How to play</h2><p><b>1.</b> One click in any square will pop up the associated clue.</p><p><b>2.</b> An option to choose Across or Down will appear when both options are available.</p><p><b>3.</b> When a word is complete and correct it will turn yellow.</p><p><b>4.</b> There are some clues that contain links to the respective song on Amazon Music.</p><p><b>5.</b> You can check your progress at any time by clicking the Check button.</p><p><b>6.</b> You can reveal a single letter by clicking the Reveal button.</p><p><b>7.</b> You can clear the whole puzzle with the Clear All button.</p><p><b>8.</b> Pinch the screen on a mobile device to zoom in.</p></div></div>
+  <div id="completionPopup" class="how-to-play-popup" role="dialog" aria-modal="true" aria-labelledby="completionTitle"><div class="how-to-play-card completion-card"><button id="closeCompletion" class="how-to-close" aria-label="Close">×</button><h2 id="completionTitle">Congratulations.</h2><p>You do know your music!</p><div id="completionSongs" class="completion-songs" aria-label="Amazon Music songs"></div></div></div>
+  <style>.direction-chooser{display:none;position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:25;background:#21332f;color:#fff;padding:10px 12px;border-radius:12px;gap:6px;align-items:center;box-shadow:0 8px 24px #21332f33;min-width:190px;justify-content:center;text-align:center;opacity:0;transition:.2s}.direction-chooser.show{display:flex;opacity:1;transform:translate(-50%,0)}.direction-chooser span{font-size:11px;margin:0 3px}.direction-chooser button{background:#ff9900;color:#000;border:0;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:600}.cell.complete,.cell.complete.selected{background:#ff9900}.amazonMusic-link{display:none;margin-top:10px;padding:8px 12px;background:#ff9900;color:#000;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700}.amazonMusic-link.show{display:inline-block}.how-to-play-popup{display:none;position:fixed;inset:0;background:#21332f88;z-index:30;align-items:center;justify-content:center;padding:20px}.how-to-play-popup.show{display:flex}.how-to-play-card{position:relative;max-width:420px;width:100%;background:var(--paper);border-radius:16px;padding:26px;box-shadow:0 14px 40px #21332f44}.how-to-play-card h2{margin:0 0 18px;font-family:'Playfair Display';color:#ff9900}.how-to-play-card p{font-size:14px;line-height:1.5;margin:12px 0}.how-to-close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:28px;color:var(--muted);cursor:pointer}@media(max-width:575.98px){.direction-chooser{bottom:16px;max-width:calc(100vw - 24px);width:max-content}.how-to-play-card{padding:22px 18px}.how-to-play-card p{font-size:13px}}
+  </style>
+  <style>.completion-songs{margin-top:18px;text-align:left}.completion-songs h3{font-size:13px;margin:0 0 8px;color:#ff9900}.completion-songs iframe{display:block;width:100%;max-width:100%;border:0;border-radius:12px}</style>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const completionPopup = document.getElementById('completionPopup');
+      let completionShown = false;
+      function checkCompletion() {
+        const playable = document.querySelectorAll('#grid input:not(:disabled)');
+        if (!playable.length || completionShown) return;
+        if ([...playable].every(input => input.value && input.value.toUpperCase() === input.dataset.answer.toUpperCase())) {
+          completionShown = true;
+          completionPopup.classList.add('show');
+        }
+      }
+      document.querySelectorAll('#grid input').forEach(input => input.addEventListener('input', checkCompletion));
+      document.getElementById('closeCompletion').onclick = () => completionPopup.classList.remove('show');
+      completionPopup.onclick = event => { if (event.target === completionPopup) completionPopup.classList.remove('show'); };
+    })();
+  </script>
+  <script>
+    (function () {
+      const storageKey = 'music-crossword-042-progress';
+      const saveProgress = () => {
+        try { localStorage.setItem(storageKey, JSON.stringify([...document.querySelectorAll('#grid input')].map(input => input.disabled ? null : input.value || ''))); } catch (error) {}
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+        if (Array.isArray(saved)) document.querySelectorAll('#grid input').forEach((input, index) => { if (!input.disabled && typeof saved[index] === 'string') { input.value = saved[index]; input.parentElement.classList.toggle('correct', !!input.value && input.value.toUpperCase() === input.dataset.answer.toUpperCase()); } });
+        if (typeof updateProgress === 'function') updateProgress();
+      } catch (error) {}
+      document.querySelector('#grid').addEventListener('input', saveProgress);
+      document.querySelector('#clearBtn').addEventListener('click', saveProgress);
+      document.querySelector('#hintBtn').addEventListener('click', saveProgress);
+    })();
+  </script>
+  <script>
+    document.addEventListener('dblclick', function (event) {
+      const cell = event.target.closest('#grid .cell');
+      if (!cell) return;
+      const input = cell.querySelector('input');
+      if (!input || input.disabled) return;
+      event.preventDefault();
+      activeIndex = Number(input.dataset.index);
+      lastClickedIndex = activeIndex;
+      document.querySelector('#directionChooser')?.classList.remove('show');
+      highlight();
+    });
+  </script>
+  <script>
+    document.addEventListener('focusin', function (event) {
+      if (event.target.matches('#grid input')) document.querySelector('#directionChooser')?.classList.remove('show');
+    });
+    document.addEventListener('click', function (event) {
+      const cell = event.target.closest('#grid .cell');
+      if (!cell) return;
+      const input = cell.querySelector('input');
+      const index = input ? Number(input.dataset.index) : -1;
+      if (index < 0 || !(hasAcross(index) && hasDown(index))) document.querySelector('#directionChooser')?.classList.remove('show');
+    });
+  </script>
+  <script>
+    document.querySelectorAll('#grid input').forEach(function (input) {
+      input.addEventListener('keydown', function (event) {
+        if (/^[a-z]$/i.test(event.key) && input.value) {
+          input.value = '';
+          input.parentElement.classList.remove('correct', 'wrong');
+        }
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('#grid input').forEach(function (input) {
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('autocorrect', 'off');
+      input.setAttribute('autocapitalize', 'characters');
+      input.setAttribute('spellcheck', 'false');
+      input.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+      input.addEventListener('selectstart', function (event) { event.preventDefault(); });
+      input.addEventListener('dblclick', function (event) { event.preventDefault(); });
+      input.addEventListener('touchend', function (event) {
+        if (event.detail > 1) event.preventDefault();
+      }, { passive: false });
+    });
+    document.querySelector('#grid').addEventListener('contextmenu', function (event) { event.preventDefault(); });
+  </script>
+  <script>
+    let lastCrosswordSquare = null;
+    document.addEventListener('focusin', function (event) {
+      if (event.target.matches('#grid input:not(:disabled)')) lastCrosswordSquare = event.target;
+    });
+    document.querySelector('#hintBtn').onclick = function () {
+      const current = lastCrosswordSquare;
+      if (!current) {
+        if (typeof showCheckPopup === 'function') showCheckPopup('Select a square first');
+        return;
+      }
+      current.value = current.dataset.answer || '';
+      current.dispatchEvent(new Event('input', { bubbles: true }));
+      if (typeof showCheckPopup === 'function') showCheckPopup('Letter revealed');
+    };
+  </script>
+  <script>const howToPlayPopup=document.querySelector('#howToPlayPopup');document.querySelector('#howToPlayBtn').onclick=()=>howToPlayPopup.classList.add('show');document.querySelector('#closeHowToPlay').onclick=()=>howToPlayPopup.classList.remove('show');howToPlayPopup.onclick=e=>{if(e.target===howToPlayPopup)howToPlayPopup.classList.remove('show')};</script>
+  <script>
+    (function () {
+      const popup = document.getElementById('cluePopup');
+      const chooser = document.getElementById('directionChooser');
+      if (!popup || !window.visualViewport) return;
+        function movePopupAboveKeyboard() {
+            const viewport = window.visualViewport;
+            const visibleTop = viewport.offsetTop;
+            const visibleBottom = viewport.offsetTop + viewport.height;
+            const popupHeight = popup.getBoundingClientRect().height || 56;
+            const popupTop = Math.min(visibleTop + 116, visibleBottom - popupHeight - 12);
+            popup.style.setProperty('top', `${Math.max(12, popupTop)}px`, 'important');
+            popup.style.setProperty('bottom', 'auto', 'important');
+            popup.style.setProperty('left', '50%', 'important');
+            if (chooser && chooser.classList.contains('show')) {
+                const chooserHeight = chooser.getBoundingClientRect().height || 44;
+                const chooserTop = Math.min(visibleTop + 116, visibleBottom - chooserHeight - 12);
+                chooser.style.setProperty('left', '50%', 'important');
+                chooser.style.setProperty('bottom', 'auto', 'important');
+                chooser.style.setProperty('top', `${Math.max(12, chooserTop)}px`, 'important');
+                chooser.style.setProperty('transform', 'translate(-50%,0)', 'important');
+            }
+      }
+        window.visualViewport.addEventListener('resize', movePopupAboveKeyboard);
+        window.visualViewport.addEventListener('scroll', movePopupAboveKeyboard);
+        window.addEventListener('resize', movePopupAboveKeyboard);
+        document.addEventListener('focusin', movePopupAboveKeyboard);
+        movePopupAboveKeyboard();
+    })();
+  </script>
+  <script>const cellsNow=document.querySelectorAll('.cell');const d16Number=cellsNow[69]?.querySelector('.cell-number');if(d16Number)d16Number.textContent='17';[['R2',45],['R6',46],['R15',47]].forEach(([key,number])=>{const index=17*18+Number(key.slice(1))-1;const label=cellsNow[index]?.querySelector('.cell-number');if(label)label.textContent=number});</script>
+  <script>
+    (function () {
+      const songs = document.getElementById('completionSongs');
+      if (!songs || typeof amazonMusicLinks === 'undefined' || typeof puzzle === 'undefined') return;
+      const entries = Object.entries(amazonMusicLinks).map(([number, url]) => {
+        const clue = [...(puzzle.across || []), ...(puzzle.down || [])].find(item => String(item[0]).replace(/\D/g, '') === number);
+        return { number, clue: clue ? clue[1] : `Clue ${number}`, url };
+      });
+      if (!entries.length) return;
+      songs.innerHTML = '<h3>Listen to the songs</h3>' + entries.map(entry => `<div class="completion-song"><span>${entry.number}. ${entry.clue}</span><a href="${entry.url}" target="_blank" rel="noopener">♫ Amazon Music</a></div>`).join('');
+    })();
+  </script>
+<script>
+    (function () {
+      const songs = document.getElementById('completionSongs');
+      if (songs) songs.innerHTML = '<h3>Listen to the playlist</h3><iframe title="Music Crossword Amazon Music playlist" src="https://music.amazon.com.au/embed/7c172447d0d8490cba2fc2e4deec553bjajp/?id=aiKtpbTr9B&marketplaceId=AU&musicTerritory=AU" width="100%" height="300px" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+    })();
+  </script>
+</body>
+</html>

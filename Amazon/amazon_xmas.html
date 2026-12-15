@@ -117,6 +117,8 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
 
 <style id="crossword-header-layout-overrides">
 /* Crossword layout: board on the left, scrollable clues on the right. */
+.crossword-home-link{position:absolute;top:50%;right:18px;transform:translateY(-50%);display:block;width:52px;height:52px;z-index:3}.crossword-home-link img{display:block;width:100%;height:100%;object-fit:contain}
+
 .hero{margin-bottom:24px!important}
 
 .puzzle-meta{display:none!important}
@@ -130,18 +132,18 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
 
 .clues-card>.tabs{display:none!important}
 
-.hero{padding-right:24px!important}.hero>div:first-child{position:relative!important;z-index:1!important;width:100%!important;min-width:0!important;margin-left:0!important}
+.hero{padding-right:24px!important}.hero>div:first-child{position:relative!important;z-index:1!important;width:calc(100% - 72px)!important;min-width:0!important;margin-left:0!important}
 #cluePopup,#cluePopup.show{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;color:#1c2838!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;text-align:left!important;z-index:auto!important;transition:none!important}
 #cluePopup small{display:block!important;margin:0!important;color:#2d8784!important;font:700 11px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase}
 #cluePopup strong{display:block!important;margin:0!important;color:#1c2838!important;font-family:"Rockwell","Courier Bold",Georgia,serif!important;font-size:clamp(14px,1.5vw,20px)!important;font-weight:900!important;line-height:1.08!important;letter-spacing:.01em!important}
 #cluePopup a{margin:8px 0 0!important}
-@media(max-width:850px){.hero{margin-bottom:18px!important}.hero{padding-right:16px!important;padding-left:20px!important}.hero>div:first-child{padding-right:12px!important;padding-left:8px!important}.hero .eyebrow{font-size:clamp(16px,4.5vw,19px)!important}.game-layout.row{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}.game-layout.row>.puzzle-card,.game-layout.row>.clues-card{grid-column:1!important}.clues-card{max-height:54vh!important}.clues{max-height:calc(54vh - 64px)!important}.hero>div:first-child{width:100%!important;margin-left:0!important}#cluePopup strong{font-size:clamp(13px,3.5vw,17px)!important}}
+@media(max-width:850px){.crossword-home-link{right:12px;width:40px;height:40px}.hero>div:first-child{width:calc(100% - 52px)!important}.hero{margin-bottom:18px!important}.hero{padding-right:16px!important;padding-left:20px!important}.hero>div:first-child{padding-right:12px!important;padding-left:8px!important}.hero .eyebrow{font-size:clamp(16px,4.5vw,19px)!important}.game-layout.row{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}.game-layout.row>.puzzle-card,.game-layout.row>.clues-card{grid-column:1!important}.clues-card{max-height:54vh!important}.clues{max-height:calc(54vh - 64px)!important}.hero>div:first-child{width:calc(100% - 52px)!important;margin-left:0!important}#cluePopup strong{font-size:clamp(13px,3.5vw,17px)!important}}
 </style>
 </head>
 <body>
   <main class="app-shell container-fluid">
 
-    <section class="hero"><div><p class="eyebrow">Christmas Edition</p><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="amazonMusicLink" class="amazonMusic-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://music.amazon.com.au/tracks/B01DPROY60?marketplaceId=A39IBJ37TRP1C6&musicTerritory=AU&ref=dm_sh_0ACi9HMgpWP2RjFJYUHQ74Kl1" target="_blank" rel="noopener">♫ Listen</a></div></div></section>
+    <section class="hero"><div><p class="eyebrow">Christmas Edition</p><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="amazonMusicLink" class="amazonMusic-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://music.amazon.com.au/tracks/B01DPROY60?marketplaceId=A39IBJ37TRP1C6&musicTerritory=AU&ref=dm_sh_0ACi9HMgpWP2RjFJYUHQ74Kl1" target="_blank" rel="noopener">♫ Listen</a></div></div><a class="crossword-home-link" href="../index.html" aria-label="WaxFax home"><img src="../assets/waxfax-logo.png" alt=""></a></section>
     <section class="game-layout row g-3 g-lg-4">
       <div class="puzzle-card col-12 col-lg-7">
         <div class="puzzle-meta"><span id="progressText"></span></div>

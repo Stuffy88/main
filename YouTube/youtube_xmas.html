@@ -110,13 +110,15 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
 </style>
 <style>
 /* Keep crossword numbering readable in every cell state. */
-#grid .cell-number{display:block!important;visibility:visible!important;opacity:1!important;z-index:10!important;font-size:8px!important;font-weight:800!important;line-height:1!important;color:#1c2838!important}
+#grid .cell-number{display:block!important;visibility:visible!important;opacity:1!important;z-index:10!important;font-size:6px!important;font-weight:800!important;line-height:1!important;color:#1c2838!important}
 #grid .cell.block .cell-number{color:#fff!important}
 #grid .cell.selected:not(.complete) .cell-number{color:#fff!important}
 </style>
 
 <style id="crossword-header-layout-overrides">
 /* Crossword layout: board on the left, scrollable clues on the right. */
+.puzzle-meta{display:none!important}
+
 .game-layout.row{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr)!important;align-items:start!important;gap:24px!important;margin-left:0!important;margin-right:0!important}
 .game-layout.row>.puzzle-card,.game-layout.row>.clues-card{width:auto!important;max-width:none!important;flex:none!important;min-width:0!important;margin:0!important}
 .puzzle-card{grid-column:1!important}.clues-card{grid-column:2!important;display:flex!important;flex-direction:column!important;min-height:0!important;max-height:calc(100vh - 110px)!important;overflow:hidden!important}
@@ -140,7 +142,7 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
     <section class="hero"><div><p class="eyebrow">Christmas Edition</p><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="YouTubeMusicLink" class="YouTubeMusic-link" data-track-id="gset79KMmt0" href="https://music.youtube.com/watch?v=fRyhqobl0sk&si=1ITJtcQQ4CgEayL0&drli=1" target="_blank" rel="noopener">♫ Listen</a></div></div></section>
     <section class="game-layout row g-3 g-lg-4">
       <div class="puzzle-card col-12 col-lg-7">
-        <div class="puzzle-meta"><span id="progressText">0 / 31 filled</span></div>
+        <div class="puzzle-meta"><span id="progressText"></span></div>
         <div class="game-footer controls-top"><button class="secondary-btn" id="checkBtn">✓ Check</button><button class="hint-top-btn" id="hintBtn">💡 Reveal</button><button class="text-btn" id="clearBtn">Clear all</button><button class="text-btn" id="howToPlayBtn">How to play</button></div>
         <div class="grid-wrap"><div></div><div id="colLabels" class="col-labels"></div><div id="rowLabels" class="row-labels"></div><div id="grid" class="grid" role="grid" aria-label="18 by 18 crossword grid"></div></div>
       </div>

@@ -38,7 +38,7 @@ function renderClues(direction) {
       selectionDirection = direction;
       activeIndex = index;
       lastClickedIndex = index;
-      cells[index].focus();
+      cells[index].focus({ preventScroll: true });
       highlight();
     };
     clueEl.onclick = event => { if (!event.target.closest('.clue-listen')) selectClue(); };

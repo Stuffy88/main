@@ -83,7 +83,22 @@
         .grid-wrap {
             display: block
         }
-    </style>
+    
+.hero{position:relative!important}
+.hero>div:first-child{position:static!important}
+.hero .eyebrow{position:absolute!important;top:7px!important;left:24px!important;margin:0!important;padding-left:0!important;font-size:10px!important;line-height:1.2!important;letter-spacing:.1em!important;z-index:4!important}
+.hero{padding-top:32px!important;padding-bottom:12px!important;margin-bottom:14px!important;gap:12px!important;min-height:0!important}
+.hero>.crossword-home-link{flex:0 0 76px!important;width:76px!important;height:76px!important}
+.hero>.header-menu{flex-basis:38px!important}
+.header-menu-toggle{width:38px!important;height:38px!important;font-size:24px!important}
+.hero>div:first-child{gap:3px!important}
+#cluePopup{gap:3px!important}
+#cluePopup small{font-size:9px!important;line-height:1.15!important}
+#cluePopup strong{font-size:clamp(11px,1vw,14px)!important;line-height:1.1!important}
+#cluePopup a{margin-top:4px!important;padding:6px 10px!important;font-size:11px!important}
+.hero .eyebrow{top:7px!important;font-size:10px!important}
+@media(max-width:850px){.hero{padding-top:28px!important;padding-bottom:10px!important;margin-bottom:12px!important;gap:9px!important}.hero>.crossword-home-link{flex:0 0 58px!important;width:58px!important;height:58px!important}.hero>.header-menu{flex-basis:34px!important}.header-menu-toggle{width:34px!important;height:34px!important;font-size:21px!important}.hero .eyebrow{top:6px!important;left:16px!important;font-size:9px!important}#cluePopup strong{font-size:12px!important}#cluePopup small{font-size:8px!important}#cluePopup a{padding:5px 9px!important;font-size:10px!important}}
+</style>
     <style>
         .clue-popup {
             position: fixed;
@@ -444,19 +459,23 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
 #directionChooser button{background:#1c2838!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:8px 16px!important;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;transition:background-color .15s ease!important}
 #directionChooser button:hover,#directionChooser button:focus-visible{background:#2d8784!important;color:#fff!important;outline:2px solid #e6a825!important;outline-offset:2px}
 </style>
-
-<style id="compact-header-mobile-focus">
-.hero{position:relative!important;padding-top:44px!important}
-.hero .eyebrow{position:absolute!important;top:10px!important;left:24px!important;margin:0!important;padding-left:0!important;font-size:11px!important;line-height:1.2!important;letter-spacing:.1em!important;z-index:2!important}
-#cluePopup strong{font-size:clamp(12px,1.15vw,16px)!important;line-height:1.15!important}
-@media(max-width:850px){.hero .eyebrow{top:8px!important;left:16px!important;padding-left:0!important;font-size:10px!important}#cluePopup strong{font-size:clamp(12px,3.2vw,14px)!important}}
-
-.hero>div:first-child{position:static!important}
+<style id="header-clue-font-match">#cluePopup strong{font-size:14px!important}</style>
+<style id="spotify-completion-playlist-size">
+#completionPopup .completion-card{max-height:calc(100vh - 24px)!important}
+#completionPopup .completion-songs iframe{height:min(430px,56vh)!important}
+</style>
+<style id="clue-panel-board-alignment">
+@media(min-width:851px){
+  .game-layout.row{align-items:start!important}
+  .game-layout.row>.clues-card{align-self:start!important;height:auto;max-height:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+  .clues-card .tabs{flex:none!important}
+  .clues{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable}
+}
 </style>
 </head>
 <body>
     <main class="app-shell container-fluid">
-        <section class="hero"><div><p class="eyebrow">Christmas Edition</p><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="spotifyLink" class="spotify-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://open.spotify.com/track/6lFZbCc7pn6Lme1NP7qQqQ" target="_blank" rel="noopener">♫ Listen</a></div></div><a class="crossword-home-link" href="../index.html" aria-label="WaxFax home"><img src="../assets/waxfax-logo.png" alt=""></a><div class="header-menu"><button type="button" id="headerMenuToggle" class="header-menu-toggle" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋯</button><div id="headerMenuPanel" class="header-menu-panel" hidden><button type="button" class="menu-action secondary-btn" id="checkBtn">Check</button><button type="button" class="menu-action hint-top-btn" id="hintBtn">Reveal</button><button type="button" class="menu-action text-btn" id="clearBtn">Clear All</button><button type="button" class="menu-action text-btn" id="howToPlayBtn">How to Play</button><button type="button" class="menu-action text-btn" id="revealCrosswordBtn">Reveal Crossword</button></div></div></section>
+        <section class="hero"><div><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="spotifyLink" class="spotify-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://open.spotify.com/track/6lFZbCc7pn6Lme1NP7qQqQ" target="_blank" rel="noopener">♫ Listen</a></div></div><a class="crossword-home-link" href="../index.html" aria-label="WaxFax home"><img src="../assets/waxfax-logo.png" alt=""></a><div class="header-menu"><button type="button" id="headerMenuToggle" class="header-menu-toggle" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋯</button><div id="headerMenuPanel" class="header-menu-panel" hidden><button type="button" class="menu-action secondary-btn" id="checkBtn">Check</button><button type="button" class="menu-action hint-top-btn" id="hintBtn">Reveal</button><button type="button" class="menu-action text-btn" id="clearBtn">Clear All</button><button type="button" class="menu-action text-btn" id="howToPlayBtn">How to Play</button><button type="button" class="menu-action text-btn" id="revealCrosswordBtn">Reveal Crossword</button></div></div></section>
         <section class="game-layout row g-3 g-lg-4">
             <div class="puzzle-card col-12 col-lg-7">
                 <div class="puzzle-meta"><span id="progressText"></span></div>
@@ -782,6 +801,22 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
     playable.at(-1)?.dispatchEvent(new Event('input',{bubbles:true}));
     document.getElementById('completionPopup').classList.add('show');
   });
+})();
+</script>
+<script id="clue-panel-height-sync">
+(function(){
+  const board = document.querySelector('.game-layout .puzzle-card');
+  const cluePanel = document.querySelector('.game-layout .clues-card');
+  if (!board || !cluePanel) return;
+  const desktop = window.matchMedia('(min-width: 851px)');
+  const syncHeight = () => {
+    if (desktop.matches) cluePanel.style.height = Math.ceil(board.getBoundingClientRect().height) + 'px';
+    else cluePanel.style.height = '';
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeight).observe(board);
+  window.addEventListener('resize', syncHeight, { passive: true });
+  desktop.addEventListener?.('change', syncHeight);
+  requestAnimationFrame(syncHeight);
 })();
 </script>
 </body>

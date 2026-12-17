@@ -7,12 +7,32 @@ function hasClueAtStart(index, direction) { let start = index; if (direction ===
 function hasWordClue(index, direction) { let start = index; if (direction === 'across') { while (start % 18 > 0 && !cells[start - 1].disabled) start-- } else { while (start >= 18 && !cells[start - 18].disabled) start -= 18 } const number = cells[start]?.parentElement.querySelector('.cell-number')?.textContent; return !!number && (puzzle[direction] || []).some(item => String(item[0]).replace(/\D/g, '') === number) }
 function chooseWordDirection(index) { if (hasClueAtStart(index, 'down')) return 'down'; if (hasClueAtStart(index, 'across')) return 'across'; if (hasWordClue(index, selectionDirection)) return selectionDirection; return hasWordClue(index, 'down') ? 'down' : 'across' }
 function activateDirectionAt(index, direction) { selectionDirection = direction; let start = index; if (direction === "across") { while (start % 18 > 0 && !cells[start - 1].disabled) start--; } else { while (start >= 18 && !cells[start - 18].disabled) start -= 18; } if (!hasWordClue(start, direction)) { const firstClue = (puzzle[direction] || [])[0]; if (firstClue) { const firstNumber = Number(firstClue[0]); const firstStart = cells.findIndex(cell => !cell.disabled && Number(cell.parentElement.querySelector(".cell-number")?.textContent) === firstNumber); if (firstStart >= 0) start = firstStart; } } chooseDirection(start, direction); }
-function chooseDirection(index, direction) { selectionDirection = direction; let start = index; if (direction === "across") { while (start % 18 > 0 && !cells[start - 1].disabled) start--; } else { while (start >= 18 && !cells[start - 18].disabled) start -= 18; } activeIndex = start; lastClickedIndex = start; document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.direction === direction)); const chooser = document.querySelector("#directionChooser"); chooser?.querySelectorAll("button").forEach(button => { const chosen = button.dataset.direction === direction; button.classList.toggle("is-selected", chosen); button.setAttribute("aria-pressed", String(chosen)); }); renderClues(direction); chooser?.classList.remove("show"); highlight(); cells[start].focus(); }
+function chooseDirection(index, direction) { selectionDirection = direction; let start = index; if (direction === "across") { while (start % 18 > 0 && !cells[start - 1].disabled) start--; } else { while (start >= 18 && !cells[start - 18].disabled) start -= 18; } activeIndex = start; lastClickedIndex = start; document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.direction === direction)); const chooser = document.querySelector("#directionChooser"); chooser?.querySelectorAll("button").forEach(button => { const chosen = button.dataset.direction === direction; button.classList.toggle("is-selected", chosen); button.setAttribute("aria-pressed", String(chosen)); }); renderClues(direction); chooser?.classList.remove("show"); highlight(); cells[start].focus({ preventScroll: true }); }
 function showDirectionChooser(index) { const chooser = document.querySelector("#directionChooser"); if (!chooser) return; document.querySelector("#cluePopup")?.classList.remove("show"); chooser.style.left = "50%"; chooser.style.top = ""; chooser.style.bottom = ""; chooser.style.transform = "translate(-50%,14px)"; chooser.classList.add("show"); chooser.querySelectorAll("button").forEach(button => { const select = event => { event.preventDefault(); chooseDirection(index, button.dataset.direction); }; button.onpointerdown = select; button.onclick = event => { if (event.detail === 0) select(event); }; }); }
 function updateWordCompletion() { const completed = new Set(); for (let index = 0; index < cells.length; index++) { if (cells[index].disabled) continue; const row = Math.floor(index / 18); let acrossStart = index; while (acrossStart > row * 18 && !cells[acrossStart - 1].disabled) acrossStart--; const across = []; for (let i = acrossStart; i < row * 18 + 18 && !cells[i].disabled; i++)across.push(i); if (across.length > 1 && across.every(i => cells[i].value && cells[i].value.toUpperCase() === cells[i].dataset.answer.toUpperCase())) across.forEach(i => completed.add(i)); let downStart = index; while (downStart >= 18 && !cells[downStart - 18].disabled) downStart -= 18; const down = []; for (let i = downStart; i < cells.length && !cells[i].disabled; i += 18)down.push(i); if (down.length > 1 && down.every(i => cells[i].value && cells[i].value.toUpperCase() === cells[i].dataset.answer.toUpperCase())) down.forEach(i => completed.add(i)) } cells.forEach((cell, index) => cell.parentElement.classList.toggle('complete', completed.has(index))) }
-function advanceIfOpen(step) { updateWordCompletion(); showCluePopup(); if (step === 1 && activeIndex % 18 === 17) return; const next = activeIndex + step; if (next >= 0 && next < cells.length && !cells[next].disabled) { activeIndex = next; cells[next].focus() } }
-function renderGrid() { rows.forEach((row, r) => cols.forEach((col, c) => { const answer = puzzle.answers[row]?.[col] ?? '', cell = document.createElement('div'); cell.className = 'cell' + (!answer ? ' block' : ''); const input = document.createElement('input'); input.maxLength = 1; input.dataset.answer = answer; input.dataset.index = r * 18 + c; input.disabled = !answer; input.setAttribute('aria-label', `${row}${col}`); input.oninput = () => { input.value = input.value.replace(/[^a-z]/gi, '').toUpperCase(); cell.classList.toggle('correct', !!input.value && input.value === answer); cell.classList.remove('wrong'); updateProgress(); advanceIfOpen(selectionDirection === 'down' ? 18 : 1) }; input.onkeydown = e => { if (e.key === 'Backspace') { e.preventDefault(); if (input.value) { input.value = ''; cell.classList.remove('correct', 'wrong'); updateProgress() } else { const previous = activeIndex; move(selectionDirection === 'down' ? -18 : -1); if (activeIndex !== previous) { cells[activeIndex].value = ''; cells[activeIndex].parentElement.classList.remove('correct', 'wrong'); updateProgress() } } } if (e.key === 'ArrowRight') { selectionDirection = 'across'; move(1) } if (e.key === 'ArrowLeft') { selectionDirection = 'across'; move(-1) } if (e.key === 'ArrowDown') { selectionDirection = 'down'; move(18) } if (e.key === 'ArrowUp') { selectionDirection = 'down'; move(-18) } }; input.onfocus = () => { activeIndex = +input.dataset.index; highlight() }; cell.onclick = () => { const index = r * 18 + c; if (!cells[index].disabled && hasAcross(index) && hasDown(index)) { activeIndex = index; selectionDirection = 'across'; lastClickedIndex = index; highlight(); input.focus(); showDirectionChooser(index); return } selectionDirection = chooseWordDirection(index); lastClickedIndex = index; activeIndex = index; highlight(); input.focus() }; cell.append(input); gridEl.append(cell); cells.push(input) })) }
-function move(step) { const next = activeIndex + step; if (next < 0 || next >= cells.length || cells[next].disabled || (step === 1 && next % 18 === 0) || (step === -1 && activeIndex % 18 === 0)) return; activeIndex = next; cells[next].focus() }
+function isCorrectlyFilled(index) { return !!cells[index]?.value && cells[index].value.toUpperCase() === cells[index].dataset.answer.toUpperCase(); }
+function findNextEmptyInWord(start, direction) {
+  const step = direction === 'down' ? 18 : 1;
+  let index = start;
+  while (index >= 0 && index < cells.length && !cells[index].disabled && (direction === 'down' || Math.floor(index / 18) === Math.floor(start / 18))) {
+    if (!isCorrectlyFilled(index)) return index;
+    index += step;
+  }
+  return start;
+}
+function advanceIfOpen(step) {
+  updateWordCompletion();
+  showCluePopup();
+  const direction = step === 18 ? 'down' : 'across';
+  let next = activeIndex + step;
+  while (next >= 0 && next < cells.length && !cells[next].disabled && (direction === 'down' || Math.floor(next / 18) === Math.floor(activeIndex / 18)) && isCorrectlyFilled(next)) next += step;
+  if (next >= 0 && next < cells.length && !cells[next].disabled && (direction === 'down' || Math.floor(next / 18) === Math.floor(activeIndex / 18))) {
+    activeIndex = next;
+    cells[next].focus({ preventScroll: true });
+  }
+}
+function renderGrid() { rows.forEach((row, r) => cols.forEach((col, c) => { const answer = puzzle.answers[row]?.[col] ?? '', cell = document.createElement('div'); cell.className = 'cell' + (!answer ? ' block' : ''); const input = document.createElement('input'); input.maxLength = 1; input.dataset.answer = answer; input.dataset.index = r * 18 + c; input.disabled = !answer; input.setAttribute('aria-label', `${row}${col}`); input.oninput = () => { input.value = input.value.replace(/[^a-z]/gi, '').toUpperCase(); cell.classList.toggle('correct', !!input.value && input.value === answer); cell.classList.remove('wrong'); updateProgress(); advanceIfOpen(selectionDirection === 'down' ? 18 : 1) }; input.onkeydown = e => { if (e.key === 'Backspace') { e.preventDefault(); if (input.value) { input.value = ''; cell.classList.remove('correct', 'wrong'); updateProgress() } else { const previous = activeIndex; move(selectionDirection === 'down' ? -18 : -1); if (activeIndex !== previous) { cells[activeIndex].value = ''; cells[activeIndex].parentElement.classList.remove('correct', 'wrong'); updateProgress() } } } if (e.key === 'ArrowRight') { selectionDirection = 'across'; move(1) } if (e.key === 'ArrowLeft') { selectionDirection = 'across'; move(-1) } if (e.key === 'ArrowDown') { selectionDirection = 'down'; move(18) } if (e.key === 'ArrowUp') { selectionDirection = 'down'; move(-18) } }; input.onfocus = () => { activeIndex = +input.dataset.index; highlight() }; cell.onclick = () => { const index = r * 18 + c; if (!cells[index].disabled && hasAcross(index) && hasDown(index)) { activeIndex = index; selectionDirection = 'across'; lastClickedIndex = index; highlight(); input.focus({ preventScroll: true }); showDirectionChooser(index); return } selectionDirection = chooseWordDirection(index); lastClickedIndex = index; activeIndex = index; highlight(); input.focus() }; cell.append(input); gridEl.append(cell); cells.push(input) })) }
+function move(step) { const next = activeIndex + step; if (next < 0 || next >= cells.length || cells[next].disabled || (step === 1 && next % 18 === 0) || (step === -1 && activeIndex % 18 === 0)) return; activeIndex = next; cells[next].focus({ preventScroll: true }) }
 function syncClueTab(direction) { const tab = document.querySelector('.tab[data-direction="' + direction + '"]'); if (!tab) return; const alreadyActive = tab.classList.contains('active'); document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab)); if (!alreadyActive) renderClues(direction) }
 function updateSelectedClue() { let start = activeIndex; if (selectionDirection === "across") { while (start % 18 > 0 && !cells[start - 1].disabled) start-- } else { while (start >= 18 && !cells[start - 18].disabled) start -= 18 } const number = cells[start]?.parentElement.querySelector(".cell-number")?.textContent; document.querySelectorAll(".clue").forEach(clue => clue.classList.toggle("selected", clue.dataset.direction === selectionDirection && clue.dataset.number === number)); const selectedClue = document.querySelector(".clue.selected"), clueList = document.querySelector("#clues"); if (selectedClue && clueList) { const panel = clueList.getBoundingClientRect(), clueBox = selectedClue.getBoundingClientRect(); clueList.scrollTop += clueBox.top - panel.top } }
 function highlight() { syncClueTab(selectionDirection); updateSelectedClue(); updateWordCompletion(); const selected = new Set([activeIndex]); if (selectionDirection === 'across') { let i = activeIndex - 1; while (i >= 0 && i % 18 !== 17 && !cells[i].disabled) { selected.add(i); i-- } i = activeIndex + 1; while (i < cells.length && i % 18 !== 0 && !cells[i].disabled) { selected.add(i); i++ } } else { let i = activeIndex - 18; while (i >= 0 && !cells[i].disabled) { selected.add(i); i -= 18 } i = activeIndex + 18; while (i < cells.length && !cells[i].disabled) { selected.add(i); i += 18 } } const wordComplete = selected.size > 1 && [...selected].every(i => cells[i].value && cells[i].value.toUpperCase() === cells[i].dataset.answer.toUpperCase()); selected.forEach(i => cells[i].parentElement.classList.toggle('complete', wordComplete)); cells.forEach((c, index) => c.parentElement.classList.toggle('selected', selected.has(index))); showCluePopup() }
@@ -20,6 +40,70 @@ function showCluePopup(){if(hasAcross(activeIndex)&&hasDown(activeIndex)&&lastCl
 function showCheckPopup(message){const popup=document.querySelector('#toast');if(!popup)return;popup.textContent=message;popup.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>popup.classList.remove('show'),2600)}
 function updateClueCompletion(){document.querySelectorAll('.clue').forEach(clueEl=>{const number=clueEl.dataset.number,direction=clueEl.dataset.direction;let start=cells.findIndex(cell=>cell.parentElement.querySelector('.cell-number')?.textContent===number&&!cell.disabled);if(start<0){clueEl.classList.remove('complete');return}if(direction==='across'){while(start%18>0&&!cells[start-1].disabled)start--}else{while(start>=18&&!cells[start-18].disabled)start-=18}const word=[];if(direction==='across'){for(let i=start;i<Math.floor(start/18)*18+18&&!cells[i].disabled;i++)word.push(i)}else{for(let i=start;i<cells.length&&!cells[i].disabled;i+=18)word.push(i)}const complete=word.length>1&&word.every(i=>cells[i].value&&cells[i].value.toUpperCase()===cells[i].dataset.answer.toUpperCase());clueEl.classList.toggle('complete',complete)})}
 function updateProgress(){const usable=cells.filter(c=>!c.disabled);progressEl.textContent=`${usable.filter(c=>c.value).length} / ${usable.length} filled`;updateClueCompletion()}
+const songLinkPopup = document.createElement('div');
+songLinkPopup.className = 'song-link-popup';
+songLinkPopup.hidden = true;
+songLinkPopup.setAttribute('role', 'dialog');
+songLinkPopup.setAttribute('aria-modal', 'true');
+songLinkPopup.setAttribute('aria-labelledby', 'songLinkPopupTitle');
+songLinkPopup.innerHTML = '<div class="song-link-popup-card"><button type="button" class="song-link-popup-close" aria-label="Close popup">×</button><h2 id="songLinkPopupTitle">Listen to this song</h2><p class="song-link-popup-clue"></p><iframe class="song-link-popup-frame" title="Embedded song player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+document.body.appendChild(songLinkPopup);
+const songLinkPopupClue = songLinkPopup.querySelector('.song-link-popup-clue');
+const songLinkPopupFrame = songLinkPopup.querySelector('.song-link-popup-frame');
+let songLinkPopupReturnFocus = null;
+function closeSongLinkPopup() { songLinkPopupFrame.src = 'about:blank'; songLinkPopup.hidden = true; songLinkPopupReturnFocus?.focus({ preventScroll: true }); }
+songLinkPopup.querySelector('.song-link-popup-close').addEventListener('click', closeSongLinkPopup);
+songLinkPopup.addEventListener('click', event => { if (event.target === songLinkPopup) closeSongLinkPopup(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && !songLinkPopup.hidden) closeSongLinkPopup(); });
+function getSongEmbed(url) {
+  const parsed = new URL(url, window.location.href);
+  if (parsed.hostname.includes('spotify.com')) {
+    const match = parsed.pathname.match(/\/track\/([^/]+)/);
+    return match ? { url: 'https://open.spotify.com/embed/track/' + match[1], height: 152 } : null;
+  }
+  if (parsed.hostname.includes('apple.com')) {
+    parsed.hostname = 'embed.music.apple.com';
+    return { url: parsed.href, height: 175 };
+  }
+  if (parsed.hostname.includes('amazon.')) {
+    const match = parsed.pathname.match(/\/tracks?\/([^/]+)/);
+    if (!match) return null;
+    const regionHost = parsed.hostname;
+    const territory = regionHost.endsWith('.com.au') ? 'AU' : 'US';
+    return { url: 'https://' + regionHost + '/embed/' + match[1] + '/?marketplaceId=' + territory + '&musicTerritory=' + territory, height: 250 };
+  }
+  if (parsed.hostname.includes('youtube.com')) {
+    const videoId = parsed.searchParams.get('v');
+    return videoId ? { url: 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?playsinline=1&rel=0', height: 250 } : null;
+  }
+  return null;
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('.clue-listen, #appleMusicLink, #amazonMusicLink, #spotifyLink, #YouTubeMusicLink');
+  if (!link || !link.href || link.getAttribute('href') === '#') return;
+  event.preventDefault();
+  event.stopPropagation();
+  songLinkPopupReturnFocus = link;
+  const clueContent = link.closest('.clue')?.querySelector('.clue-content');
+  if (clueContent) {
+    const text = clueContent.cloneNode(true);
+    text.querySelector('small')?.remove();
+    songLinkPopupClue.textContent = text.textContent.trim();
+  } else {
+    songLinkPopupClue.textContent = document.querySelector('#cluePopup strong')?.textContent || 'Listen to this song.';
+  }
+  const embed = getSongEmbed(link.href);
+  if (embed) {
+    songLinkPopupFrame.hidden = false;
+    songLinkPopupFrame.style.height = embed.height + 'px';
+    songLinkPopupFrame.src = embed.url;
+  } else {
+    songLinkPopupFrame.hidden = true;
+    songLinkPopupFrame.src = 'about:blank';
+  }
+  songLinkPopup.hidden = false;
+  songLinkPopup.querySelector('.song-link-popup-close').focus({ preventScroll: true });
+});
 function renderClues(direction) {
   const list = puzzle[direction];
   const songLinks = amazonMusicLinks;
@@ -32,8 +116,9 @@ function renderClues(direction) {
   cluesEl.querySelectorAll('.clue').forEach((clueEl, clueIndex) => {
     const selectClue = () => {
       const number = String(list[clueIndex][0]).replace(/\D/g, '');
-      const index = cells.findIndex(cell => cell.parentElement.querySelector('.cell-number')?.textContent === number && !cell.disabled);
-      if (index < 0) return;
+      const firstIndex = cells.findIndex(cell => cell.parentElement.querySelector('.cell-number')?.textContent === number && !cell.disabled);
+      if (firstIndex < 0) return;
+      const index = findNextEmptyInWord(firstIndex, direction);
       selectionDirection = direction;
       activeIndex = index;
       lastClickedIndex = index;

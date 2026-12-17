@@ -473,7 +473,7 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
 }
 </style>
 <style id="sticky-header-clue-navigation">
-.hero{position:sticky!important;top:max(12px,env(safe-area-inset-top))!important;z-index:120!important;isolation:isolate}
+.hero{position:sticky!important;top:max(env(safe-area-inset-top),clamp(116px,16vh,176px))!important;z-index:120!important;isolation:isolate}
 .hero .header-clue-nav{display:flex!important;align-items:center!important;gap:8px!important;margin-top:8px!important;width:min(100%,240px)}
 .header-clue-nav .clue-nav-button{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:106px!important;height:44px!important;padding:8px 16px!important;border:0!important;border-radius:999px!important;background:#1c2838!important;color:#fff!important;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;cursor:pointer}
 .header-clue-nav .clue-nav-button:hover,.header-clue-nav .clue-nav-button:focus-visible{background:#2d8784!important;outline:2px solid #e6a825!important;outline-offset:2px}

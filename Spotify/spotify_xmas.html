@@ -472,23 +472,21 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
   .clues{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable}
 }
 </style>
-<style id="crossword-navigation-footer">
-.crossword-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
-.crossword-nav .clue-nav-button{display:inline-flex;align-items:center;justify-content:center;min-width:92px;min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:#1c2838;color:#fff;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
-.crossword-nav .clue-nav-button:hover,.crossword-nav .clue-nav-button:focus-visible{background:#2d8784;outline:2px solid #e6a825;outline-offset:2px}
-</style>
+
+
 </head>
 <body>
+  <div id="cluePopup" class="clue-popup" role="region" aria-label="Selected clue"><small></small><strong></strong><a id="spotifyLink" class="spotify-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://open.spotify.com/track/6lFZbCc7pn6Lme1NP7qQqQ" target="_blank" rel="noopener">♫ Listen</a><div class="header-clue-nav"><button type="button" class="clue-nav-button" id="backClueBtn">← Back</button><button type="button" class="clue-nav-button" id="nextClueBtn">Next →</button></div><div id="directionChooser" class="direction-chooser" role="group" aria-label="Choose clue direction"><span>Choose direction</span><button type="button" data-direction="across" aria-pressed="false">Across</button><button type="button" data-direction="down" aria-pressed="false">Down</button></div></div>
     <main class="app-shell container-fluid">
-        <section class="hero"><div><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="spotifyLink" class="spotify-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://open.spotify.com/track/6lFZbCc7pn6Lme1NP7qQqQ" target="_blank" rel="noopener">♫ Listen</a></div></div><a class="crossword-home-link" href="../index.html" aria-label="WaxFax home"><img src="../assets/waxfax-logo.png" alt=""></a><div class="header-menu"><button type="button" id="headerMenuToggle" class="header-menu-toggle" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋯</button><div id="headerMenuPanel" class="header-menu-panel" hidden><button type="button" class="menu-action secondary-btn" id="checkBtn">Check</button><button type="button" class="menu-action hint-top-btn" id="hintBtn">Reveal</button><button type="button" class="menu-action text-btn" id="clearBtn">Clear All</button><button type="button" class="menu-action text-btn" id="howToPlayBtn">How to Play</button><button type="button" class="menu-action text-btn" id="revealCrosswordBtn">Reveal Crossword</button></div></div></section>
+        <section class="hero"><a class="crossword-home-link" href="../index.html" aria-label="WaxFax home"><img src="../assets/waxfax-logo.png" alt=""></a><div class="header-menu"><button type="button" id="headerMenuToggle" class="header-menu-toggle" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋯</button><div id="headerMenuPanel" class="header-menu-panel" hidden><button type="button" class="menu-action secondary-btn" id="checkBtn">Check</button><button type="button" class="menu-action hint-top-btn" id="hintBtn">Reveal</button><button type="button" class="menu-action text-btn" id="clearBtn">Clear All</button><button type="button" class="menu-action text-btn" id="howToPlayBtn">How to Play</button><button type="button" class="menu-action text-btn" id="revealCrosswordBtn">Reveal Crossword</button></div></div></section>
         <section class="game-layout row g-3 g-lg-4">
             <div class="puzzle-card col-12 col-lg-7">
                 <div class="puzzle-meta"><span id="progressText"></span></div>
                 
-                <div id="directionChooser" class="direction-chooser" role="dialog" aria-label="Choose clue direction"><span>Choose direction</span><button type="button" data-direction="across" aria-pressed="false">Across</button><button type="button" data-direction="down" aria-pressed="false">Down</button></div>
+                
                 
                 <div class="grid-wrap"><div></div><div id="colLabels" class="col-labels"></div><div id="rowLabels" class="row-labels"></div><div id="grid" class="grid" role="grid" aria-label="18 by 18 crossword grid"></div></div>
-                <div class="crossword-nav"><button type="button" class="clue-nav-button" id="backClueBtn">← Back</button><button type="button" class="clue-nav-button" id="nextClueBtn">Next →</button></div>
+                
             </div>
             <aside class="clues-card col-12 col-lg-5"><div class="tabs"><button class="tab active" data-direction="across">Across</button><button class="tab" data-direction="down">Down</button></div><div id="clues" class="clues"></div></aside>
         </section>
@@ -731,34 +729,6 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
             if (typeof showCheckPopup === 'function') showCheckPopup('Letter revealed');
         };</script>
     <script>const howToPlayPopup = document.querySelector('#howToPlayPopup'); document.querySelector('#howToPlayBtn').onclick = () => howToPlayPopup.classList.add('show'); document.querySelector('#closeHowToPlay').onclick = () => howToPlayPopup.classList.remove('show'); howToPlayPopup.onclick = e => { if (e.target === howToPlayPopup) howToPlayPopup.classList.remove('show') };</script>
-    <script>(function () {
-            const popup = document.getElementById('cluePopup');
-            const chooser = document.getElementById('directionChooser');
-            if (!popup || !window.visualViewport) return;
-            function movePopupAboveKeyboard() {
-                const viewport = window.visualViewport;
-                const visibleTop = viewport.offsetTop;
-                const visibleBottom = viewport.offsetTop + viewport.height;
-                const popupHeight = popup.getBoundingClientRect().height || 56;
-                const popupTop = Math.min(visibleTop + 116, visibleBottom - popupHeight - 12);
-                popup.style.setProperty('top', `${Math.max(12, popupTop)}px`, 'important');
-                popup.style.setProperty('bottom', 'auto', 'important');
-                popup.style.setProperty('left', '50%', 'important');
-                if (chooser && chooser.classList.contains('show')) {
-                    const chooserHeight = chooser.getBoundingClientRect().height || 44;
-                    const chooserTop = Math.min(visibleTop + 116, visibleBottom - chooserHeight - 12);
-                    chooser.style.setProperty('left', '50%', 'important');
-                    chooser.style.setProperty('bottom', 'auto', 'important');
-                    chooser.style.setProperty('top', `${Math.max(12, chooserTop)}px`, 'important');
-                    chooser.style.setProperty('transform', 'translate(-50%,0)', 'important');
-                }
-            }
-            window.visualViewport.addEventListener('resize', movePopupAboveKeyboard);
-            window.visualViewport.addEventListener('scroll', movePopupAboveKeyboard);
-            window.addEventListener('resize', movePopupAboveKeyboard);
-            document.addEventListener('focusin', movePopupAboveKeyboard);
-            movePopupAboveKeyboard();
-        })();</script>
     <script>const cellsNow = document.querySelectorAll('.cell'); const d16Number = cellsNow[69]?.querySelector('.cell-number'); if (d16Number) d16Number.textContent = '17';[['R2', 45], ['R6', 46], ['R15', 47]].forEach(([key, number]) => { const index = 17 * 18 + Number(key.slice(1)) - 1; const label = cellsNow[index]?.querySelector('.cell-number'); if (label) label.textContent = number });</script>
     <script>(function () {
             const songs = document.getElementById('completionSongs');
@@ -825,5 +795,23 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
   requestAnimationFrame(syncHeight);
 })();
 </script>
+<style id="clue-popup-navigation">
+.hero{position:relative!important}
+#cluePopup,#cluePopup.show{position:absolute!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;left:50%!important;right:auto!important;top:36px!important;bottom:auto!important;transform:translate(-50%,0)!important;width:max-content!important;max-width:min(92vw,900px)!important;min-width:0!important;max-height:calc(100vh - 16px)!important;overflow-y:auto!important;margin:0!important;padding:8px 10px!important;border:1px solid #465462!important;border-radius:11px!important;background-color:#1c2838!important;background-image:none!important;color:#fff!important;box-shadow:0 5px 14px #1c2838!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;z-index:1000!important;gap:4px!important;text-align:left!important;transition:opacity .15s,visibility .15s!important}
+#cluePopup.show{opacity:1!important;visibility:visible!important;pointer-events:auto!important;background-color:#1c2838!important;background-image:none!important}
+#cluePopup small{display:block!important;margin:0!important;color:#e6a825!important;font:700 8px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
+#cluePopup strong{display:block!important;margin:0!important;color:#fff!important;font-family:"Rockwell","Courier Bold",Georgia,serif!important;font-size:11px!important;font-weight:700!important;line-height:1.15!important;white-space:nowrap!important;max-width:calc(100vw - 36px)!important;overflow-x:auto!important}
+#cluePopup .header-clue-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;min-height:26px!important;margin:2px 0 0!important}
+#cluePopup .clue-nav-button{display:inline-flex!important;flex:0 0 80px!important;width:80px!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:22px!important;padding:2px 6px!important;border:0!important;border-radius:999px!important;background-color:#2d8784!important;background-image:none!important;color:#fff!important;font:600 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;cursor:pointer}
+#cluePopup .clue-nav-button:hover,#cluePopup .clue-nav-button:focus-visible{background-color:#e6a825!important;color:#182a36!important;outline:2px solid #e6a825!important;outline-offset:1px}
+#cluePopup #directionChooser{display:none!important;position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;z-index:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;margin:2px 0 0!important;padding:6px 0 0!important;border:0!important;border-top:1px solid #465462!important;border-radius:0!important;background-color:#1c2838!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+#cluePopup #directionChooser.show{display:flex!important}
+#cluePopup #directionChooser span{margin:0 2px 0 0!important;color:#fff!important;font:600 9px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+#cluePopup #directionChooser button{min-height:25px!important;padding:4px 9px!important;border:0!important;border-radius:999px!important;background-color:#213746!important;background-image:none!important;color:#fff!important;font:600 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;cursor:pointer}
+#cluePopup #directionChooser button:hover,#cluePopup #directionChooser button:focus-visible,#cluePopup #directionChooser button.is-selected{background-color:#2d8784!important;color:#fff!important;outline:1px solid #e6a825!important;outline-offset:1px}
+#cluePopup .appleMusic-link,#cluePopup .spotify-link,#cluePopup .amazonMusic-link,#cluePopup .YouTubeMusic-link{align-self:flex-start!important;margin:1px 0 0!important;padding:4px 8px!important;border:0!important;border-radius:999px!important;background-color:#2d8784!important;background-image:none!important;color:#fff!important;font-size:9px!important;font-weight:700!important;text-decoration:none!important}
+@media(max-width:850px){#cluePopup,#cluePopup.show{top:36px!important;left:50%!important;width:max-content!important;max-width:calc(100vw - 12px)!important;max-height:calc(100vh - 16px)!important;transform:translate(-50%,0)!important;padding:8px 10px!important}#cluePopup .header-clue-nav{min-height:25px!important}#cluePopup .clue-nav-button{flex-basis:72px!important;width:72px!important;min-height:21px!important;padding:2px 5px!important;font-size:10px!important}#cluePopup strong{font-size:10px!important}}
+</style>
+<style id="clue-popup-page-top">body{position:relative!important}</style>
 </body>
 </html>

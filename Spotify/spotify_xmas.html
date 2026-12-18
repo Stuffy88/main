@@ -826,5 +826,14 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
   requestAnimationFrame(syncHeight);
 })();
 </script>
+
+<style id="header-listen-inline">
+/* Keep the header Listen action beside the clue text; clue-list Listen links are unchanged. */
+#cluePopup,#cluePopup.show { display:block!important; }
+#cluePopup small { display:block!important; }
+#cluePopup strong { display:inline!important; margin:0!important; }
+#cluePopup > a { display:none!important; vertical-align:middle!important; margin:0 0 0 8px!important; align-items:center!important; white-space:nowrap!important; }
+#cluePopup > a.show { display:inline-flex!important; }
+</style>
 </body>
 </html>

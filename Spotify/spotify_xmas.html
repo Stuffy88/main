@@ -488,7 +488,7 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
                 
                 <div id="directionChooser" class="direction-chooser" role="dialog" aria-label="Choose clue direction"><span>Choose direction</span><button type="button" data-direction="across" aria-pressed="false">Across</button><button type="button" data-direction="down" aria-pressed="false">Down</button></div>
                 
-                <div class="grid-wrap"><div></div><div id="colLabels" class="col-labels"></div><div id="rowLabels" class="row-labels"></div><div id="grid" class="grid" role="grid" aria-label="18 by 18 crossword grid"></div></div>
+                <div class="grid-wrap"><div></div><div id="colLabels" class="col-labels"></div><div id="rowLabels" class="row-labels"></div><div id="grid" class="grid" role="grid" aria-label="18 by 18 crossword grid"></div></div><div class="board-clue-nav" aria-label="Clue navigation"><button type="button" class="clue-nav-button" id="backClueBottomBtn">← Back</button><button type="button" class="clue-nav-button" id="nextClueBottomBtn">Next →</button></div>
                 
             </div>
             <aside class="clues-card col-12 col-lg-5"><div class="tabs"><button class="tab active" data-direction="across">Across</button><button class="tab" data-direction="down">Down</button></div><div id="clues" class="clues"></div></aside>
@@ -800,6 +800,8 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
   }
   document.getElementById('backClueBtn').addEventListener('click',()=>moveClue(-1));
   document.getElementById('nextClueBtn').addEventListener('click',()=>moveClue(1));
+  document.getElementById('backClueBottomBtn').addEventListener('click',()=>moveClue(-1));
+  document.getElementById('nextClueBottomBtn').addEventListener('click',()=>moveClue(1));
   document.getElementById('revealCrosswordBtn').addEventListener('click',()=>{
     const playable=[...document.querySelectorAll('#grid input:not(:disabled)')];
     playable.forEach(input=>{input.value=input.dataset.answer||'';input.parentElement.classList.remove('wrong');input.parentElement.classList.add('correct')});
@@ -834,6 +836,43 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
 #cluePopup strong { display:inline!important; margin:0!important; }
 #cluePopup > a { display:none!important; vertical-align:middle!important; margin:0 0 0 8px!important; align-items:center!important; white-space:nowrap!important; }
 #cluePopup > a.show { display:inline-flex!important; }
+</style>
+
+<style id="compact-crossword-navigation">
+.header-clue-nav{width:auto!important;max-width:none!important;justify-content:flex-start!important;gap:5px!important;margin-top:5px!important}
+.header-clue-nav .clue-nav-button{flex:0 0 auto!important;min-width:0!important;min-height:0!important;width:auto!important;height:auto!important;padding:4px 8px!important;border-radius:999px!important;font-size:10px!important;line-height:1!important}
+.board-clue-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.board-clue-nav .clue-nav-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;min-height:0;width:auto;height:auto;padding:5px 9px;border:0;border-radius:999px;background:#1c2838;color:#fff;font:600 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.board-clue-nav .clue-nav-button:hover,.board-clue-nav .clue-nav-button:focus-visible{background:#2d8784;outline:2px solid #e6a825;outline-offset:2px}
+@media(max-width:850px){.header-clue-nav .clue-nav-button{min-width:0!important;min-height:0!important;padding:4px 8px!important;font-size:10px!important}.board-clue-nav .clue-nav-button{padding:5px 9px;font-size:10px}}
+</style>
+
+<style id="clue-list-direction-tabs">
+.clues-card>.tabs{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;margin:0 0 8px!important;padding:0!important}
+.clues-card>.tabs .tab{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:5px 10px!important;border:0!important;border-radius:999px!important;background:#1c2838!important;color:#fff!important;font:600 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;cursor:pointer}
+.clues-card>.tabs .tab.active{background:#2d8784!important;color:#fff!important;border:0!important}
+@media(max-width:575.98px){.clues-card>.tabs{gap:5px!important;margin-bottom:6px!important}.clues-card>.tabs .tab{padding:4px 9px!important;font-size:10px!important}}
+</style>
+
+<style id="slightly-larger-navigation-buttons">
+.header-clue-nav .clue-nav-button{padding:5px 10px!important;font-size:11px!important}
+.board-clue-nav .clue-nav-button{padding:6px 11px!important;font-size:11px!important}
+.clues-card>.tabs .tab{padding:6px 12px!important;font-size:12px!important}
+@media(max-width:850px){.header-clue-nav .clue-nav-button{padding:5px 10px!important;font-size:11px!important}.board-clue-nav .clue-nav-button{padding:6px 11px!important;font-size:11px!important}}
+@media(max-width:575.98px){.clues-card>.tabs .tab{padding:5px 11px!important;font-size:11px!important}}
+</style>
+
+<style id="direction-popup-button-size">
+.direction-chooser button{min-width:0!important;min-height:0!important;width:auto!important;height:auto!important;padding:6px 11px!important;border-radius:999px!important;font:600 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+@media(max-width:575.98px){.direction-chooser button{padding:6px 11px!important;font-size:11px!important}}
+</style>
+
+<style id="direction-popup-button-exact-size">
+.direction-chooser button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:58px!important;height:23px!important;min-width:58px!important;min-height:23px!important;padding:0!important;font:600 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+</style>
+
+<style id="clue-tab-button-highlight">
+.clues-card>.tabs .tab:hover,.clues-card>.tabs .tab:focus-visible{outline:2px solid #e6a825!important;outline-offset:2px!important}
 </style>
 </body>
 </html>

@@ -131,6 +131,7 @@ function renderClues(direction) {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectClue(); }
     };
   });
+  updateClueCompletion();
 }
 function selectDirectionTab(direction) { activateDirectionAt(activeIndex, direction); }
 document.querySelectorAll(".tab").forEach(tab => tab.onclick = () => selectDirectionTab(tab.dataset.direction));

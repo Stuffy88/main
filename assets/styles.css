@@ -74,12 +74,16 @@ html, body {
 .logo-wrapper {
   width: 100%;
   max-width: 340px;
+  aspect-ratio: 1;
+  overflow: hidden;
   margin-bottom: 1.25rem;
 }
 
 .waxfax-logo {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.9);
   display: block;
 }
 
@@ -187,6 +191,18 @@ html, body {
   object-fit: contain;
   display: block;
   background: transparent;
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.card-icon img[src*="icon-crossword"] {
+  transform: scale(2);
 }
 
 .card-content h2 {
@@ -529,6 +545,25 @@ html, body {
 
 .platform-link-list a:hover { color: var(--accent-orange); }
 
+.stanley-records-link {
+  display: block;
+  width: min(220px, 68%);
+  margin: 16px auto 0;
+  line-height: 0;
+  border-radius: 8px;
+}
+
+.stanley-records-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stanley-records-link:focus-visible {
+  outline: 3px solid var(--accent-orange);
+  outline-offset: 4px;
+}
+
 @media (max-width: 360px) {
   .game-card { grid-template-columns: 68px minmax(0, 1fr) 58px; gap: 0.45rem; padding-inline: 0.65rem; }
   .card-icon img { width: 64px; height: 64px; }
@@ -567,7 +602,7 @@ html, body {
   border: 2px solid #dfa83e;
   background: #f8f2e4;
 }
-.platform-record-label img { object-fit: contain; padding: 2%; }
+.platform-record-label img { object-fit: contain; padding: 2%; transform: scale(1.9); }
 .record-choice {
   width: 23%;
   border-color: #dfd5c0;

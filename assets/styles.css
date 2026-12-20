@@ -545,6 +545,45 @@ html, body {
 
 .platform-link-list a:hover { color: var(--accent-orange); }
 
+.platform-art {
+  position: relative;
+  width: 100%;
+  max-width: 436px;
+  margin: 12px auto 10px;
+  line-height: 0;
+}
+
+.platform-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.platform-hotspot {
+  position: absolute;
+  display: block;
+  width: 16.5%;
+  aspect-ratio: 1;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.platform-hotspot:hover,
+.platform-hotspot:focus-visible {
+  border-color: #e6a825;
+  background: #f8f2e426;
+  box-shadow: 0 0 0 3px #1c283866;
+  outline: none;
+}
+
+.hotspot-apple { left: 16.5%; top: 44.2%; }
+.hotspot-youtube { left: 65.9%; top: 44.2%; }
+.hotspot-spotify { left: 31.5%; top: 60.7%; }
+.hotspot-amazon { left: 50.25%; top: 62.5%; }
+
 .stanley-records-link {
   display: block;
   width: min(220px, 68%);

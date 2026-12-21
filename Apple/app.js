@@ -114,8 +114,9 @@ function renderClues(direction) {
     const entries = list.map(([range, clue, answer], clueIndex) => {
       const number = String(range).replace(/\D/g, '');
       const href = songLinks[number];
+      const displayRange = sectionDirection === 'down' && number === '20' ? '20 & 35' : sectionDirection === 'down' && number === '2' ? '2 & 3' : range;
       const listenLink = href ? '<a class="clue-listen" href="' + href + '" target="_blank" rel="noopener">♫ Listen</a>' : '';
-      return '<div class="clue" data-clue-index="' + clueIndex + '" data-number="' + number + '" data-direction="' + sectionDirection + '" tabindex="0" aria-label="' + sectionDirection + ' clue ' + range + '"><span class="clue-num">' + range + '</span><div class="clue-content">' + clue + '<small>' + answer.replace(' ', '').length + ' letters · ' + sectionDirection[0].toUpperCase() + sectionDirection.slice(1) + '</small></div>' + listenLink + '</div>';
+      return '<div class="clue" data-clue-index="' + clueIndex + '" data-number="' + number + '" data-direction="' + sectionDirection + '" tabindex="0" aria-label="' + displayRange + ' clue"><span class="clue-num">' + displayRange + '</span><div class="clue-content">' + clue + '<small>' + answer.replace(' ', '').length + ' letters · ' + sectionDirection[0].toUpperCase() + sectionDirection.slice(1) + '</small></div>' + listenLink + '</div>';
     }).join('');
     return heading + entries;
   }).join('');

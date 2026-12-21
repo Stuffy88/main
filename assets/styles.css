@@ -579,10 +579,10 @@ html, body {
   outline: none;
 }
 
-.hotspot-apple { left: 16.5%; top: 44.2%; }
-.hotspot-youtube { left: 65.9%; top: 44.2%; }
-.hotspot-spotify { left: 31.5%; top: 60.7%; }
-.hotspot-amazon { left: 50.25%; top: 62.5%; }
+.hotspot-apple { left: 15.5%; top: 42.8%; }
+.hotspot-youtube { left: 65.5%; top: 42.6%; }
+.hotspot-spotify { left: 31.9%; top: 60.2%; }
+.hotspot-amazon { left: 50.1%; top: 61.1%; }
 
 .stanley-records-link {
   display: block;

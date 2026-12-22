@@ -253,11 +253,22 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
       document.addEventListener("pointerdown", firstAction);
       document.addEventListener("keydown", firstAction);
       const completionPopup = document.getElementById("completionPopup");
+      const menuToggle = document.getElementById("headerMenuToggle");
+      const menuPanel = document.getElementById("headerMenuPanel");
       if (completionPopup) {
         let wasShown = completionPopup.classList.contains("show");
+        const syncMenuWithPopup = isShown => {
+          menuToggle.hidden = isShown;
+          if (isShown) {
+            menuPanel.hidden = true;
+            menuToggle.setAttribute("aria-expanded", "false");
+          }
+        };
+        syncMenuWithPopup(wasShown);
         new MutationObserver(() => {
           const isShown = completionPopup.classList.contains("show");
           if (isShown && !wasShown) play(completionSound);
+          syncMenuWithPopup(isShown);
           wasShown = isShown;
         }).observe(completionPopup, { attributes: true, attributeFilter: ["class"] });
       }
@@ -441,6 +452,8 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
   document.getElementById('backClueBottomBtn').addEventListener('click',()=>moveClue(-1));
   document.getElementById('nextClueBottomBtn').addEventListener('click',()=>moveClue(1));
   document.getElementById('revealCrosswordBtn').addEventListener('click',()=>{
+    document.getElementById('headerMenuPanel').hidden=true;
+    document.getElementById('headerMenuToggle').setAttribute('aria-expanded','false');
     const playable=[...document.querySelectorAll('#grid input:not(:disabled)')];
     playable.forEach(input=>{input.value=input.dataset.answer||'';input.parentElement.classList.remove('wrong');input.parentElement.classList.add('correct')});
     if(typeof updateWordCompletion==='function')updateWordCompletion();

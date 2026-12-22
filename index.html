@@ -79,6 +79,20 @@
       <p>
         &copy; 2026 WaxFax Puzzles &bull; All puzzles created by humans, for humans
       </p>
+      <nav class="footer-social" aria-label="Contact and share WaxFax">
+        <a class="footer-contact" href="mailto:waxfaxmusicpuzzles@gmail.com">Contact Us</a>
+        <span class="footer-social-divider" aria-hidden="true">&bull;</span>
+        <span class="footer-share-label">Share:</span>
+        <a class="footer-share-icon" id="facebookShare" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer" aria-label="Share WaxFax on Facebook" title="Share on Facebook">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.1 15V8.7h2.1l.3-2.5H9.1V4.6c0-.7.2-1.2 1.2-1.2h1.3V1.2c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H4.4v2.5h2.1V15h2.6z"/></svg>
+        </a>
+        <button class="footer-share-icon" type="button" data-social-share="Instagram" aria-label="Share WaxFax on Instagram" title="Share on Instagram">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="3"/><circle class="icon-fill" cx="11.7" cy="4.5" r=".8"/></svg>
+        </button>
+        <button class="footer-share-icon" type="button" data-social-share="TikTok" aria-label="Share WaxFax on TikTok" title="Share on TikTok">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.2 1.5h2.2c.1 1.7 1 2.8 2.6 3v2.2c-1 0-1.9-.3-2.6-.8v4.4a4 4 0 1 1-4-4c.3 0 .6 0 .9.1v2.3a1.8 1.8 0 1 0 1 1.6V1.5z"/></svg>
+        </button>
+      </nav>
     </footer>
   </div>
 
@@ -99,6 +113,30 @@
     </section>
   </div>
 
+  <script>
+    (() => {
+      const facebookShare = document.getElementById('facebookShare');
+      const sharedUrl = window.location.href;
+      facebookShare.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(sharedUrl);
+      document.querySelectorAll('[data-social-share]').forEach(button => {
+        button.addEventListener('click', async () => {
+          const network = button.dataset.socialShare;
+          if (navigator.share) {
+            try { await navigator.share({ title: document.title, text: 'Check out WaxFax Music Puzzles', url: sharedUrl }); }
+            catch (error) { if (error.name !== 'AbortError') console.warn('Share was unavailable.', error); }
+            return;
+          }
+          try {
+            await navigator.clipboard.writeText(sharedUrl);
+            button.title = 'Link copied — paste it into ' + network;
+            setTimeout(() => { button.title = 'Share on ' + network; }, 2200);
+          } catch (error) {
+            window.prompt('Copy this link to share on ' + network + ':', sharedUrl);
+          }
+        });
+      });
+    })();
+  </script>
   <script src="assets/script.js"></script>
 </body>
 </html>

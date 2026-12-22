@@ -210,11 +210,25 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
 .clues-card .clue-content{flex:1 1 auto;min-width:0;line-height:1.35}
 @media(max-width:850px){.clues-card .clues{max-height:calc(54vh - 54px)!important}}
 </style>
+  <style id="edition-label-style">
+    .hero{position:relative}
+    .edition-label{position:absolute;top:5px;left:14px;z-index:5;margin:0;padding:2px 4px;color:var(--ink,#1c2838);font:600 10px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.02em;white-space:nowrap}
+    @media(max-width:850px){.edition-label{top:4px;left:10px;font-size:9px}}
+  </style>
+  <style id="slightly-larger-clue-navigation">
+    .header-clue-nav .clue-nav-button{padding:6px 12px!important;font-size:12px!important}
+    .board-clue-nav .clue-nav-button{padding:7px 13px!important;font-size:12px!important}
+  </style>
+  <style id="logo-left-of-clue-navigation">
+    .hero>.crossword-home-link{order:0!important}
+    .hero>.header-clue-group{order:1!important;position:relative!important;z-index:1!important;flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important}
+    .hero>.header-menu{order:2!important}
+  </style>
 </head>
 <body>
 <main class="app-shell container-fluid">
 
-    <section class="hero"><div><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="YouTubeMusicLink" class="YouTubeMusic-link" data-track-id="gset79KMmt0" href="https://music.youtube.com/watch?v=fRyhqobl0sk&si=1ITJtcQQ4CgEayL0&drli=1" target="_blank" rel="noopener">♫ Listen</a></div><div class="header-clue-nav"><button type="button" class="clue-nav-button" id="backClueBtn">← Back</button><button type="button" class="clue-nav-button" id="nextClueBtn">Next →</button></div></div><a class="crossword-home-link" href="../index.html" aria-label="WaxFax home"><img src="../assets/crossword-logo.png" alt=""></a><div class="header-menu"><button type="button" id="headerMenuToggle" class="header-menu-toggle" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋯</button><div id="headerMenuPanel" class="header-menu-panel" hidden><button type="button" class="menu-action text-btn" id="howToPlayBtn">How to Play</button><button type="button" class="menu-action secondary-btn" id="checkBtn">Check Letter</button><button type="button" class="menu-action hint-top-btn" id="hintBtn">Reveal Letter</button><button type="button" class="menu-action text-btn" id="clearBtn">Clear All</button><button type="button" class="menu-action text-btn" id="revealCrosswordBtn">Reveal Crossword</button></div></div></section>
+    <section class="hero"><p class="edition-label">Music Crossword #1 - Christmas Edition</p><div class="header-clue-group"><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="YouTubeMusicLink" class="YouTubeMusic-link" data-track-id="gset79KMmt0" href="https://music.youtube.com/watch?v=fRyhqobl0sk&si=1ITJtcQQ4CgEayL0&drli=1" target="_blank" rel="noopener">♫ Listen</a></div><div class="header-clue-nav"><button type="button" class="clue-nav-button" id="backClueBtn">← Back</button><button type="button" class="clue-nav-button" id="nextClueBtn">Next →</button></div></div><a class="crossword-home-link" href="../index.html" aria-label="WaxFax home"><img src="../assets/crossword-logo.png" alt=""></a><div class="header-menu"><button type="button" id="headerMenuToggle" class="header-menu-toggle" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋯</button><div id="headerMenuPanel" class="header-menu-panel" hidden><button type="button" class="menu-action text-btn" id="howToPlayBtn">How to Play</button><button type="button" class="menu-action secondary-btn" id="checkBtn">Check Letter</button><button type="button" class="menu-action hint-top-btn" id="hintBtn">Reveal Letter</button><button type="button" class="menu-action text-btn" id="clearBtn">Clear All</button><button type="button" class="menu-action text-btn" id="revealCrosswordBtn">Reveal Crossword</button></div></div></section>
     <section class="game-layout row g-3 g-lg-4">
       <div class="puzzle-card col-12 col-lg-7">
         <div class="puzzle-meta"><span id="progressText"></span></div>

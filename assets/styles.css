@@ -289,6 +289,18 @@ html, body {
   text-decoration: underline;
 }
 
+
+.footer-social{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:8px}
+.footer-social-divider{opacity:.65}
+.footer-share-label{margin-right:1px}
+.footer-social .footer-contact{font-weight:600}
+.footer-social .footer-share-icon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:3px;border:0;border-radius:50%;background:transparent;color:var(--ink-muted);cursor:pointer}
+.footer-social .footer-share-icon:hover{color:var(--ink);background:rgba(28,40,56,.08)}
+.footer-social .footer-share-icon:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.footer-share-icon svg{display:block;width:15px;height:15px;fill:currentColor;stroke:currentColor;stroke-width:1.3}
+.footer-share-icon svg rect,.footer-share-icon svg circle:not(.icon-fill){fill:none}
+.footer-share-icon svg .icon-fill{fill:currentColor;stroke:none}
+
 /* Mobile Stacked Responsive Layout */
 @media (max-width: 920px) {
   .split-layout {

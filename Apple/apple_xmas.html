@@ -216,7 +216,7 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
 </style>
 </head>
 <body>
-  <main class="app-shell container-fluid">
+<main class="app-shell container-fluid">
 
     <section class="hero"><div><div id="cluePopup" class="clue-popup" role="status"><small></small><strong></strong><a id="appleMusicLink" class="appleMusic-link" data-track-id="6lFZbCc7pn6Lme1NP7qQqQ" href="https://music.apple.com/us/album/you-cant-always-get-what-you-want-remastered-2019/1500642838?i=1500643065" target="_blank" rel="noopener">♫ Listen</a></div><div class="header-clue-nav"><button type="button" class="clue-nav-button" id="backClueBtn">← Back</button><button type="button" class="clue-nav-button" id="nextClueBtn">Next →</button></div></div><a class="crossword-home-link" href="../index.html" aria-label="WaxFax home"><img src="../assets/crossword-logo.png" alt=""></a><div class="header-menu"><button type="button" id="headerMenuToggle" class="header-menu-toggle" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋯</button><div id="headerMenuPanel" class="header-menu-panel" hidden><button type="button" class="menu-action text-btn" id="howToPlayBtn">How to Play</button><button type="button" class="menu-action secondary-btn" id="checkBtn">Check Letter</button><button type="button" class="menu-action hint-top-btn" id="hintBtn">Reveal Letter</button><button type="button" class="menu-action text-btn" id="clearBtn">Clear All</button><button type="button" class="menu-action text-btn" id="revealCrosswordBtn">Reveal Crossword</button></div></div></section>
     <section class="game-layout row g-3 g-lg-4">
@@ -238,6 +238,31 @@ img[class*="-hero-logo"]{width:144px!important;height:144px!important;right:22px
   <style>.direction-chooser{display:none;position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:25;background:#21332f;color:#fff;padding:10px 12px;border-radius:12px;gap:6px;align-items:center;box-shadow:0 8px 24px #21332f33;min-width:190px;justify-content:center;text-align:center;opacity:0;transition:.2s}.direction-chooser.show{display:flex;opacity:1;transform:translate(-50%,0)}.direction-chooser span{font-size:11px;margin:0 3px}.direction-chooser button{background:#69a6f9;color:#fff;border:0;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:600}.cell.complete,.cell.complete.selected{background:#69a6f9}.appleMusic-link{display:none;margin-top:10px;padding:8px 12px;background:#69a6f9;color:#fff;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700}.appleMusic-link.show{display:inline-block}.how-to-play-popup{display:none;position:fixed;inset:0;background:#21332f88;z-index:30;align-items:center;justify-content:center;padding:20px}.how-to-play-popup.show{display:flex}.how-to-play-card{position:relative;max-width:420px;width:100%;background:var(--paper);border-radius:16px;padding:26px;box-shadow:0 14px 40px #21332f44}.how-to-play-card h2{margin:0 0 18px;font-family:'Playfair Display';color:#69a6f9}.how-to-play-card p{font-size:14px;line-height:1.5;margin:12px 0}.how-to-close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:28px;color:var(--muted);cursor:pointer}@media(max-width:575.98px){.direction-chooser{bottom:16px;max-width:calc(100vw - 24px);width:max-content}.how-to-play-card{padding:22px 18px}.how-to-play-card p{font-size:13px}}
   </style>
   <style>.completion-songs{margin-top:18px;text-align:left}.completion-songs h3{font-size:13px;margin:0 0 8px;color:#69a6f9}.completion-songs iframe{display:block;width:100%;max-width:100%;border:0;border-radius:12px}</style>
+  <audio id="pageOpenSound" src="../assets/crossword-open.mp3" preload="auto"></audio>
+  <audio id="completionSound" src="../assets/crossword-open.mp3" preload="auto"></audio>
+  <script>
+    (() => {
+      const openSound = document.getElementById("pageOpenSound");
+      const completionSound = document.getElementById("completionSound");
+      const play = sound => { sound.pause(); sound.currentTime = 0; const attempt = sound.play(); if (attempt) attempt.catch(() => {}); };
+      let openStarted = false;
+      const startOpenSound = () => { if (openStarted) return; openStarted = true; play(openSound); };
+      const firstAction = () => { if (!openStarted) startOpenSound(); };
+      const initialAttempt = openSound.play();
+      if (initialAttempt) initialAttempt.then(() => { openStarted = true; }).catch(() => {});
+      document.addEventListener("pointerdown", firstAction);
+      document.addEventListener("keydown", firstAction);
+      const completionPopup = document.getElementById("completionPopup");
+      if (completionPopup) {
+        let wasShown = completionPopup.classList.contains("show");
+        new MutationObserver(() => {
+          const isShown = completionPopup.classList.contains("show");
+          if (isShown && !wasShown) play(completionSound);
+          wasShown = isShown;
+        }).observe(completionPopup, { attributes: true, attributeFilter: ["class"] });
+      }
+    })();
+  </script>
   <script src="app.js"></script>
   <script>
     (function () {
